@@ -217,7 +217,6 @@ const SVG_ORBITAL_MAX_ZOOM = 5;
 export class MapContainer {
   private container: HTMLElement;
   private isMobile: boolean;
-  private readonly preferDesktopRenderer: boolean;
   private deckGLMap: DeckGLMap | null = null;
   private svgMap: MapComponent | null = null;
   private globeMap: GlobeMap | null = null;
@@ -359,7 +358,6 @@ export class MapContainer {
     );
     this.isFreeTierFallbackActive = options.isFreeTierFallbackActive ?? null;
     this.isMobile = isMobileDevice();
-    this.preferDesktopRenderer = options.preferDesktopRenderer ?? false;
     this.useGlobe = preferGlobe && this.hasGlobeSupport();
 
     this.useDeckGL = !this.useGlobe && this.shouldUseDeckGL();
@@ -419,12 +417,8 @@ export class MapContainer {
   }
 
   private shouldUseDeckGL(): boolean {
-    // Keep the default mobile path on the lightweight SVG renderer. High-end
-    // phones can still request globe mode explicitly via the persisted mode,
-    // but they should not pull Deck/MapLibre before first paint by default.
-    if (this.isMobile && !this.preferDesktopRenderer) return false;
-    if (!this.hasWebGLSupport()) return false;
-    return true;
+    // Choose the 2D renderer by GPU capability, not by viewport or input type.
+    return this.hasWebGLSupport();
   }
 
   private getPendingRendererKind(): RendererKind {
