@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EXIT MATRIX · Worldmap &amp; EXIT-News · ERROR.WTF</title>
+  <link rel="icon" type="image/x-icon" href="/news-assets/brand/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/news-assets/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/news-assets/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/worldmapp/exit.css?v=20260910-6">
+  <style>
+    main{display:block;height:calc(100dvh - 134px)}
+    aside{height:100%;width:100%;border:0}
+    header{height:66px;padding:8px 14px;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:9px;font-size:13px}
+    .brand img{height:34px;width:auto;display:block}
+    .live{display:none}
+    .article h3{font-size:15px}
+    #ticker{height:68px;gap:12px}
+    .quote{display:block}
+    .price{font-size:14px}
+    .change{font-size:10px}
+    nav{width:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    nav a{padding:4px 8px;border:1px solid #2b3742;border-radius:6px;background:#101a24}
+    nav a:hover{border-color:#53c9ac;color:#8cf0d5}
+    #feed{padding:0 18px}
+    .portal-banner{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 12px;margin:10px 0;background:#101b26;border:1px solid #263a4a;border-radius:8px;font-size:12px}
+    .portal-banner a{color:#71e7cf;font-weight:600;padding:3px 8px;border:1px solid #2c4a46;border-radius:6px;background:#122d2a}
+    .feed-search{width:100%;max-width:340px;padding:6px 10px;border-radius:6px;border:1px solid #2b3f52;background:#0a121a;color:#dce7ef;font-size:12.5px}
+    @media(max-width:700px){
+      header{min-height:auto;height:auto;padding:8px 10px;gap:6px}
+      .brand img{height:28px}
+      nav{width:100%;gap:5px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+      nav a,nav select{flex:0 0 auto;white-space:nowrap;font-size:11.5px;padding:4px 8px}
+      #ticker{height:auto;padding:6px 10px;gap:10px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+      .quote{flex:0 0 auto}
+      main{height:auto!important;min-height:calc(100dvh - 110px)}
+      aside{height:auto!important;min-height:70dvh}
+      .aside-title{padding:10px 10px 6px;font-size:9.5px}
+      .tabs{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;gap:6px!important;padding:6px 10px 10px!important;scrollbar-width:none}
+      .tabs::-webkit-scrollbar{display:none}
+      .tabs button{flex:0 0 auto!important;white-space:nowrap!important;padding:6px 11px!important;font-size:12px!important}
+      #feed{overflow:visible!important;padding:0 12px 24px!important}
+      .article h3{font-size:15px;line-height:1.45}
+      .portal-banner{padding:8px 10px;gap:6px}
+      .feed-search{max-width:100%}
+    }
+  </style>
+  <script defer src="/worldmapp/wm-satire-news-tab.js?v=20261012-6"></script>
+  <script defer src="/worldmapp/news-tabs-fix.js?v=20261208-2"></script>
+  <style id="exit-gtranslate-css">
+    .exit-gt-box{
+      display:inline-flex;align-items:center;gap:5px;
+      padding:3px 8px;border-radius:6px;
+      background:#101a24;border:1px solid #2b3742;color:#dce7ef;
+      font-size:12px;line-height:1.2;max-width:205px;flex:0 0 auto;
+    }
+    .exit-gt-box:hover{border-color:#53c9ac}
+    .exit-gt-icon{font-size:13px;line-height:1;flex-shrink:0;user-select:none}
+    #google_translate_element{display:inline-flex;align-items:center;min-width:0;max-width:152px}
+    #google_translate_element .goog-te-gadget{font-family:inherit !important;font-size:0 !important;color:transparent !important;line-height:1 !important;display:inline-flex !important;align-items:center !important;margin:0 !important}
+    #google_translate_element .goog-te-gadget > span,#google_translate_element .goog-logo-link,.goog-te-gadget-icon{display:none !important}
+    #google_translate_element .goog-te-gadget > div{display:inline-flex !important;align-items:center !important}
+    #google_translate_element select.goog-te-combo{appearance:auto;background:transparent !important;color:#dce7ef !important;border:0 !important;outline:none !important;font-family:inherit !important;font-size:12px !important;font-weight:600 !important;padding:2px !important;margin:0 !important;max-width:146px;cursor:pointer}
+    #google_translate_element select.goog-te-combo option{background:#0d1620;color:#dce7ef}
+    .exit-gt-reset{display:none;align-items:center;justify-content:center;width:18px;height:18px;padding:0;margin-left:2px;border:1px solid #2b3742;border-radius:4px;background:transparent;color:#8ea5b8;font-size:11px;line-height:1;cursor:pointer;flex-shrink:0}
+    .exit-gt-reset:hover{color:#53c9ac;border-color:#53c9ac}
+    html.translated-ltr .exit-gt-reset,html.translated-rtl .exit-gt-reset{display:inline-flex}
+    iframe.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,.VIpgJd-ZVi9od-ORHb-OEVmcd,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,.VIpgJd-ZVi9od-aZ2wEe-OiiCO{display:none !important;visibility:hidden !important}
+    body{top:0 !important}
+    font[style]{background-color:transparent !important;box-shadow:none !important}
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/news" target="_top" title="EXIT-MATRIX Global News · ERROR.WTF">
+    <img src="/news-assets/brand/error-wtf-logo.png" alt="ERROR.WTF">
+    <span>EXIT<span> / </span>MATRIX <small>ERROR.WTF · WORLD MAP &amp; NEWS</small></span>
+  </a>
+  <nav>
+    <a href="/news" target="_top">⚡ Zentralportal /news ↗</a>
+    <a href="/berlin-news" target="_top">🐻 Berlin-News ↗</a>
+    <a href="/worldmapp/dashboard" target="_top">🗺️ Weltkarte ↗</a>
+    <a href="https://brdmap.de/" target="_blank" rel="noopener">🚨 BRDMap ↗</a>
+    <div class="exit-gt-box notranslate" translate="no" title="Alle Inhalte übersetzen (Google Translate)"><span class="exit-gt-icon" aria-hidden="true">🌐</span><div id="google_translate_element"></div><button type="button" class="exit-gt-reset" id="exit-gt-reset" title="Original-Sprache wiederherstellen" aria-label="Original-Sprache wiederherstellen">✕</button></div>
+  </nav>
+  <span class="live"><i></i> ÖFFENTLICHE DATEN</span>
+</header>
+<section id="ticker" aria-label="Kryptokurse"><span>Kurse werden abgerufen …</span></section>
+<main>
+<aside>
+  <div class="aside-title">
+    <span>EXIT-NEWS · WELT · DE · BERLIN · HESSEN · STRALSUND/MV · IT · BASEL · TORINO · WISSEN · BRDMAP</span>
+    <span id="clock"></span>
+  </div>
+  <div class="tabs" role="tablist">
+    <button data-tab="world" role="tab" aria-selected="true" class="active">Welt</button>
+    <button data-tab="de" role="tab" aria-selected="false">DE</button>
+    <button data-tab="berlin" role="tab" aria-selected="false">Berlin</button>
+    <button data-tab="stralsund" role="tab" aria-selected="false">Stralsund / Ostsee</button>
+    <button data-tab="mv" role="tab" aria-selected="false">MV</button>
+    <button data-tab="hessen" role="tab" aria-selected="false">Hessen</button>
+    <button data-tab="local" role="tab" aria-selected="false">Lokal / GG</button>
+    <button data-tab="brdmap" role="tab" aria-selected="false">BRDMap</button>
+    <button data-tab="it" role="tab" aria-selected="false">IT</button>
+    <button data-tab="sardegna" role="tab" aria-selected="false">Sardegna</button>
+    <button data-tab="torino" role="tab" aria-selected="false">Torino</button>
+    <button data-tab="basel" role="tab" aria-selected="false">Basel / CH</button>
+    <button data-tab="eu" role="tab" aria-selected="false">Europa</button>
+    <button data-tab="us" role="tab" aria-selected="false">US</button>
+    <button data-tab="science" role="tab" aria-selected="false">Wissen</button>
+    <button data-tab="space" role="tab" aria-selected="false">Raumfahrt</button>
+    <button data-tab="cybersecurity" role="tab" aria-selected="false">Cyber</button>
+    <button data-tab="climate" role="tab" aria-selected="false">Klima</button>
+    <button data-tab="disasters" role="tab" aria-selected="false">Katastrophen</button>
+    <button data-tab="crime" role="tab" aria-selected="false">Polizei/Krim.</button>
+    <button data-tab="protests" role="tab" aria-selected="false">Proteste</button>
+    <button data-tab="strikes" role="tab" aria-selected="false">Streiks</button>
+    <button data-tab="conflicts" role="tab" aria-selected="false">Konflikte</button>
+    <button data-tab="human_rights" role="tab" aria-selected="false">Menschenrechte</button>
+    <button data-tab="trade" role="tab" aria-selected="false">Handel</button>
+    <button data-tab="crypto" role="tab" aria-selected="false">Krypto</button>
+    <button data-tab="weather" role="tab" aria-selected="false">Wetter</button>
+    <button data-tab="brief" role="tab" aria-selected="false">Überblick</button>
+    <button data-tab="barometer" role="tab" aria-selected="false">Autoritarismus</button>
+    <button data-tab="sourcehealth" role="tab" aria-selected="false">Quellen</button>
+  </div>
+  <div id="feed" aria-live="polite"></div>
+  <footer>
+    <a href="/news" target="_top">Zentralportal /news</a>
+    <a href="https://brdmap.de/" target="_blank" rel="noopener">BRDMap.de</a>
+    <a href="https://wikileaks.org/" target="_blank" rel="noopener">WikiLeaks · Veröffentlichungsarchiv</a>
+    <a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener">World Monitor · AGPL-3.0</a>
+    <a href="/worldmapp/source.tar.gz">Quellcode dieser Instanz</a>
+    <a href="/worldmapp/status.html" target="_blank">Datenquellen &amp; Betrieb</a>
+    <span>ERROR.WTF · EXIT-MATRIX · Quellenzeit beachten · Kurse sind indikativ</span>
+  </footer>
+</aside>
+</main>
+<script type="module" src="/worldmapp/news.js?v=20261208-2"></script>
+<script>
+  window.exitGoogleTranslateInit = function() {
+    try {
+      if (!window.google || !google.translate || !google.translate.TranslateElement) return;
+      new google.translate.TranslateElement({ pageLanguage: '', autoDisplay: false }, 'google_translate_element');
+      var polish = function() {
+        var sel = document.querySelector('#google_translate_element select.goog-te-combo');
+        if (!sel) return false;
+        sel.setAttribute('aria-label', 'Sprache wählen / Translate page');
+        if (sel.options && sel.options.length && sel.options[0].value === '') sel.options[0].textContent = 'Übersetzen…';
+        return true;
+      };
+      if (!polish()) { var t = 0, iv = setInterval(function(){ if (polish() || ++t > 30) clearInterval(iv); }, 200); }
+    } catch (e) {}
+  };
+  (function() {
+    var btn = document.getElementById('exit-gt-reset');
+    if (btn) btn.addEventListener('click', function() {
+      try {
+        var h = location.hostname, p = h.split('.'), rd = p.length >= 2 ? '.' + p.slice(-2).join('.') : h;
+        document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+        document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=' + h;
+        document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=' + rd;
+      } catch (e) {}
+      location.reload();
+    });
+    var s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=exitGoogleTranslateInit';
+    s.async = true; s.defer = true;
+    s.onerror = function() { var b = document.querySelector('.exit-gt-box'); if (b) b.style.display = 'none'; };
+    document.head.appendChild(s);
+  })();
+</script>
+</body>
+</html>

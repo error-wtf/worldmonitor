@@ -2,7 +2,7 @@
   'use strict';
   if (window.__wmSatireNewsTab) return;
   window.__wmSatireNewsTab = true;
-  // operator 12.10.2026: https://error.wtf/mad-news/ als zusaetzlicher News-Tab
+  // Lino 12.10.2026: https://error.wtf/mad-news/ als zusaetzlicher News-Tab
   // "Satire" in der News-Ansicht (/worldmapp/news.html).
   //
   // WARUM NICHT direkt iframen: error.wtf (Hostinger) setzt
@@ -18,7 +18,7 @@
   // Die Reihenfolge setzen wir per CSS-order (Muster news-tabs-fix.js).
 
   var TAB_ID = 'satire';
-  // KOMPLETTE WP-Seite (operator: "dann fehlt aber der rest der madnews seite"):
+  // KOMPLETTE WP-Seite (Lino: "dann fehlt aber der rest der madnews seite"):
   // /mad-news/ mit Disclaimer, Menue, Footer — nicht die nackte App.
   // Die WP-Seite iframt intern die App /madnews/ (absolute URL) — nginx
   // proxiiert beide und schreibt die nested-src per sub_filter auf
@@ -68,7 +68,7 @@
     // iframe. Unser addEventListener bleibt; onclick (nur news.js) weg:
     if (btn.onclick) btn.onclick = null;
     // per CSS ans Ende der Info-Gruppe (nach Wetter/vor Krise-Gruppe ist egal,
-    // operator: "weiterer news tab" -> einfach hinten anhaengen via order)
+    // Lino: "weiterer news tab" -> einfach hinten anhaengen via order)
     if (!btn.style.order) btn.style.order = '55'; // nach 'barometer'(90+fallback), vor nichts
     return btn;
   }

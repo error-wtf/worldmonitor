@@ -1,4 +1,4 @@
-/* wm-protest-live.js v20261030-r32 — Kombinierte Protest-Karte (operator 30.10.26):
+/* wm-protest-live.js v20261030-r32 — Kombinierte Protest-Karte (Lino 30.10.26):
  * unsere 2D-maplibre-Technik + ALLE protest-quellen kombiniert:
  *   1) GDELT/Unrest global (schon als wm-protests-layer vorhanden — bleibt!)
  *   2) Cortège-Events (FR-Termine: manif/blocus/rassemblement, mit Quelle+Link)

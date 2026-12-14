@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXIT UNREST — Globale Unruhen, Proteste &amp; Konflikte (Live)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  :root {
+    --bg: #080c10;
+    --panel: rgba(11, 16, 22, 0.92);
+    --border: rgba(56, 189, 248, 0.28);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 12px/1.45 system-ui, -apple-system, sans-serif; overflow: hidden; }
+  #map { position: absolute; inset: 0; }
+  .hud { position: absolute; z-index: 10; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; backdrop-filter: blur(8px); box-shadow: 0 8px 28px rgba(0,0,0,0.55); }
+  #panel { left: 10px; top: 10px; width: 258px; padding: 10px 12px; }
+  #panel h1 { margin: 0 0 2px; font-size: 12px; letter-spacing: 0.6px; color: #f8fafc;
+    display: flex; align-items: center; justify-content: space-between; }
+  .badge { font: 600 10px/1 monospace; padding: 2px 6px; border-radius: 999px;
+    background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+  .sub { font-size: 10px; color: var(--muted); margin-bottom: 8px; }
+  #search { width: 100%; padding: 5px 8px; margin-bottom: 8px; border-radius: 6px;
+    border: 1px solid rgba(148,163,184,0.28); background: rgba(15,23,42,0.85); color: var(--text);
+    font-size: 11px; outline: none; }
+  #search:focus { border-color: var(--accent); }
+  .layer-row { display: flex; align-items: center; gap: 7px; padding: 4px 0; cursor: pointer; user-select: none; }
+  .layer-row input { accent-color: var(--accent); margin: 0; cursor: pointer; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px; }
+  .cnt { margin-left: auto; font: 600 10px/1 monospace; color: var(--muted); }
+  .actions { display: flex; gap: 6px; margin-top: 8px; }
+  .btn { flex: 1; padding: 4px 7px; border-radius: 6px; border: 1px solid var(--border);
+    background: rgba(15,23,42,0.8); color: var(--text); font-size: 10px; cursor: pointer; }
+  .btn:hover { background: rgba(56,189,248,0.18); border-color: var(--accent); }
+  #status { left: 10px; bottom: 10px; padding: 6px 10px; font: 10px/1.4 monospace; color: var(--muted); }
+  #attrib { right: 10px; bottom: 10px; padding: 5px 9px; font-size: 10px; color: var(--muted); }
+  #attrib a { color: var(--accent); text-decoration: none; }
+  .maplibregl-popup-content { background: #0b1016 !important; color: #e2e8f0 !important;
+    border: 1px solid rgba(56,189,248,0.45); border-radius: 8px; padding: 9px 11px !important;
+    font: 11px/1.45 system-ui, sans-serif !important; max-width: 280px; box-shadow: 0 8px 24px rgba(0,0,0,0.65); }
+  .maplibregl-popup-tip { border-top-color: #0b1016 !important; border-bottom-color: #0b1016 !important; }
+  .pop-title { font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+  .pop-meta { font-size: 10px; color: #94a3b8; }
+  .pop-tag { display: inline-block; font: 600 9px/1 monospace; padding: 2px 5px; border-radius: 4px;
+    margin-bottom: 5px; text-transform: uppercase; }
+  @media (max-width: 640px) {
+    #panel { width: 210px; padding: 8px 9px; }
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel" class="hud">
+  <h1><span>UNREST LIVE</span><span id="totalBadge" class="badge">Lädt…</span></h1>
+  <div class="sub">Self-Hosted Live-Lagebild (GDELT · UCDP · Cortège · BRD)</div>
+  <input id="search" type="search" placeholder="Land, Stadt oder Stichwort filtern…">
+  <label class="layer-row"><input type="checkbox" data-layer="gdelt" checked><span class="dot" style="background:#ef4444"></span><span>GDELT Unruhen &amp; Proteste</span><span class="cnt" id="cnt-gdelt">…</span></label>
+  <label class="layer-row"><input type="checkbox" data-layer="ucdp" checked><span class="dot" style="background:#f97316"></span><span>UCDP Konflikt-Ereignisse</span><span class="cnt" id="cnt-ucdp">…</span></label>
+  <label class="layer-row"><input type="checkbox" data-layer="cortege" checked><span class="dot" style="background:#a855f7"></span><span>Cortège Demos (EU/FR)</span><span class="cnt" id="cnt-cortege">…</span></label>
+  <label class="layer-row"><input type="checkbox" data-layer="brd" checked><span class="dot" style="background:#eab308"></span><span>BRDMap Einsätze (48h)</span><span class="cnt" id="cnt-brd">…</span></label>
+  <div class="actions">
+    <button class="btn" id="btnWorld">Welt</button>
+    <button class="btn" id="btnEurope">Europa</button>
+    <button class="btn" id="btnReload">Aktualisieren</button>
+  </div>
+</div>
+<div id="status" class="hud">Initialisiere Live-Feeds…</div>
+<div id="attrib" class="hud">EXIT-MATRIX Self-Hosted UNREST · <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT</a> · <a href="https://ucdp.uu.se/" target="_blank" rel="noopener">UCDP</a> · <a href="https://cortege.neru.tv/" target="_blank" rel="noopener">Cortège</a> · <a href="https://brdmap.de/" target="_blank" rel="noopener">BRDMap</a></div>
+<script>
+(function () {
+  const COLORS = { gdelt: '#ef4444', ucdp: '#f97316', cortege: '#a855f7', brd: '#eab308' };
+  const LABELS = { gdelt: 'GDELT Unrest', ucdp: 'UCDP Conflict', cortege: 'Cortège Demo', brd: 'BRDMap DE' };
+  const store = { gdelt: [], ucdp: [], cortege: [], brd: [] };
+  let query = '';
+
+  const map = new maplibregl.Map({
+    container: 'map',
+    style: {
+      version: 8,
+      sources: {
+        osmDark: {
+          type: 'raster',
+          tiles: ['/worldmapp/map-tiles/512/{z}/{x}/{y}.png'],
+          tileSize: 512,
+          maxzoom: 14,
+          attribution: '© OpenStreetMap'
+        }
+      },
+      layers: [{ id: 'basemap', type: 'raster', source: 'osmDark' }]
+    },
+    center: [12, 34],
+    zoom: 2.2,
+    attributionControl: false
+  });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+
+  const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) { return ESC_MAP[c]; });
+  }
+  function fmtDate(ts) {
+    if (!ts) return '';
+    const d = new Date(typeof ts === 'number' ? (ts < 1e12 ? ts * 1000 : ts) : ts);
+    return isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+  }
+  function toFC(features) {
+    const q = query.trim().toLowerCase();
+    const list = q ? features.filter(function (f) { return (f.properties.hay || '').indexOf(q) !== -1; }) : features;
+    return { type: 'FeatureCollection', features: list };
+  }
+  function refreshSources() {
+    let total = 0;
+    Object.keys(store).forEach(function (k) {
+      const cb = document.querySelector('input[data-layer="' + k + '"]');
+      const visible = cb && cb.checked;
+      const fc = visible ? toFC(store[k]) : { type: 'FeatureCollection', features: [] };
+      total += fc.features.length;
+      const cntEl = document.getElementById('cnt-' + k);
+      if (cntEl) cntEl.textContent = String(fc.features.length);
+      const src = map.getSource('src-' + k);
+      if (src) src.setData(fc);
+    });
+    document.getElementById('totalBadge').textContent = total + ' Events';
+  }
+
+  async function loadGdelt() {
+    try {
+      const r = await fetch('/worldmapp/unrest-events/events?days=7');
+      if (!r.ok) return [];
+      const d = await r.json();
+      const arr = Array.isArray(d.events) ? d.events : (Array.isArray(d) ? d : []);
+      return arr.map(function (e) {
+        const lat = e.location ? e.location.latitude : e.lat;
+        const lon = e.location ? e.location.longitude : (e.lon != null ? e.lon : e.lng);
+        if (typeof lat !== 'number' || typeof lon !== 'number') return null;
+        const title = e.title || e.city || e.country || 'Unrest Event';
+        const sub = [e.city, e.country, (e.eventType || '').replace('UNREST_EVENT_TYPE_', '')].filter(Boolean).join(' · ');
+        return {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [lon, lat] },
+          properties: {
+            layer: 'gdelt',
+            title: title,
+            sub: sub,
+            date: fmtDate(e.occurredAt || e.date),
+            sev: e.severity || '',
+            hay: (title + ' ' + sub).toLowerCase()
+          }
+        };
+      }).filter(Boolean);
+    } catch (e) { return []; }
+  }
+
+  async function loadUcdp() {
+    try {
+      const r = await fetch('/api/conflict/v1/list-ucdp-events?public=1');
+      if (!r.ok) return [];
+      const d = await r.json();
+      const arr = Array.isArray(d.events) ? d.events : [];
+      return arr.slice(0, 1200).map(function (e) {
+        const lat = e.location ? e.location.latitude : e.latitude;
+        const lon = e.location ? e.location.longitude : e.longitude;
+        if (typeof lat !== 'number' || typeof lon !== 'number') return null;
+        const title = e.sideA && e.sideB ? (e.sideA + ' vs ' + e.sideB) : (e.country || 'Konflikt');
+        const sub = [e.country, e.region, e.deathsBest ? (e.deathsBest + ' Opfer') : ''].filter(Boolean).join(' · ');
+        return {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [lon, lat] },
+          properties: {
+            layer: 'ucdp',
+            title: title,
+            sub: sub,
+            date: fmtDate(e.dateEnd || e.dateStart),
+            sev: e.violenceType || '',
+            hay: (title + ' ' + sub).toLowerCase()
+          }
+        };
+      }).filter(Boolean);
+    } catch (e) { return []; }
+  }
+
+  async function loadCortege() {
+    try {
+      const r = await fetch('/worldmapp/cortege/live/events.json');
+      if (!r.ok) return [];
+      const d = await r.json();
+      const arr = Array.isArray(d.e) ? d.e : (Array.isArray(d) ? d : []);
+      return arr.slice(0, 800).map(function (e) {
+        const lat = Number(e.lat != null ? e.lat : e.y);
+        const lon = Number(e.lng != null ? e.lng : (e.lon != null ? e.lon : e.x));
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+        const title = e.title || e.name || 'Demonstration';
+        const sub = [e.place, e.type].filter(Boolean).join(' · ');
+        return {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [lon, lat] },
+          properties: {
+            layer: 'cortege',
+            title: title,
+            sub: sub,
+            date: fmtDate(e.date || e.start),
+            sev: e.type || '',
+            hay: (title + ' ' + sub).toLowerCase()
+          }
+        };
+      }).filter(Boolean);
+    } catch (e) { return []; }
+  }
+
+  async function loadBrd() {
+    try {
+      const r = await fetch('/worldmapp/brdmap/events-48h.json');
+      if (!r.ok) return [];
+      const arr = await r.json();
+      if (!Array.isArray(arr)) return [];
+      return arr.slice(0, 800).map(function (e) {
+        const lat = Number(e.lat != null ? e.lat : e.latitude);
+        const lon = Number(e.lon != null ? e.lon : (e.lng != null ? e.lng : e.longitude));
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+        const title = e.title_de || e.title || e.category || 'Einsatz';
+        const sub = [e.city || e.ort, e.state || e.bundesland, e.category].filter(Boolean).join(' · ');
+        return {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [lon, lat] },
+          properties: {
+            layer: 'brd',
+            title: title,
+            sub: sub,
+            date: fmtDate(e.published_at || e.created_at || e.timestamp),
+            sev: e.severity ? ('Stufe ' + e.severity) : '',
+            hay: (title + ' ' + sub).toLowerCase()
+          }
+        };
+      }).filter(Boolean);
+    } catch (e) { return []; }
+  }
+
+  async function loadAll() {
+    const st = document.getElementById('status');
+    st.textContent = 'Lade Live-Feeds…';
+    const res = await Promise.all([loadGdelt(), loadUcdp(), loadCortege(), loadBrd()]);
+    store.gdelt = res[0];
+    store.ucdp = res[1];
+    store.cortege = res[2];
+    store.brd = res[3];
+    refreshSources();
+    const now = new Date().toISOString().slice(11, 19) + ' UTC';
+    st.textContent = 'Stand ' + now + ' · GDELT ' + res[0].length + ' · UCDP ' + res[1].length + ' · Cortège ' + res[2].length + ' · BRD ' + res[3].length;
+  }
+
+  map.on('load', function () {
+    ['brd', 'cortege', 'ucdp', 'gdelt'].forEach(function (k) {
+      map.addSource('src-' + k, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      map.addLayer({
+        id: 'lyr-' + k,
+        type: 'circle',
+        source: 'src-' + k,
+        paint: {
+          'circle-radius': k === 'gdelt' ? ['interpolate', ['linear'], ['zoom'], 2, 5.5, 8, 9] : ['interpolate', ['linear'], ['zoom'], 2, 3.8, 8, 7],
+          'circle-color': COLORS[k],
+          'circle-opacity': 0.85,
+          'circle-stroke-width': 1.2,
+          'circle-stroke-color': '#0b1016'
+        }
+      });
+      map.on('mouseenter', 'lyr-' + k, function () { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', 'lyr-' + k, function () { map.getCanvas().style.cursor = ''; });
+      map.on('click', 'lyr-' + k, function (ev) {
+        const f = ev.features && ev.features[0];
+        if (!f) return;
+        const p = f.properties;
+        const color = COLORS[p.layer] || '#38bdf8';
+        const html =
+          '<div class="pop-tag" style="background:' + color + '22;color:' + color + ';border:1px solid ' + color + '66">' + esc(LABELS[p.layer] || p.layer) + '</div>' +
+          '<div class="pop-title">' + esc(p.title) + '</div>' +
+          (p.sub ? '<div class="pop-meta">' + esc(p.sub) + '</div>' : '') +
+          (p.date ? '<div class="pop-meta" style="margin-top:4px">' + esc(p.date) + '</div>' : '');
+        new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(ev.lngLat).setHTML(html).addTo(map);
+      });
+    });
+    loadAll();
+    setInterval(loadAll, 180000);
+  });
+
+  document.querySelectorAll('input[data-layer]').forEach(function (cb) { cb.addEventListener('change', refreshSources); });
+  document.getElementById('search').addEventListener('input', function (e) { query = e.target.value; refreshSources(); });
+  document.getElementById('btnWorld').addEventListener('click', function () { map.flyTo({ center: [12, 30], zoom: 2.0 }); });
+  document.getElementById('btnEurope').addEventListener('click', function () { map.flyTo({ center: [10.4, 50.2], zoom: 4.7 }); });
+  document.getElementById('btnReload').addEventListener('click', loadAll);
+})();
+</script>
+</body>
+</html>

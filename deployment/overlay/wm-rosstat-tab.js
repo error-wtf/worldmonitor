@@ -1,4 +1,4 @@
-/* wm-rosstat-tab v1 (2026-11-10, operator): Tab 'Rosstat-Leaks' DIREKT VOR dem
+/* wm-rosstat-tab v1 (2026-11-10, Lino): Tab 'Rosstat-Leaks' DIREKT VOR dem
    AfD-Verbotsverfahren-Tab (der pinnt sich als LETZTER Eintrag der Tab-Leiste
    per ensure-Intervall — zwei 'letzte' Buttons wuerden gegeneinander flappen).
    Quelle: https://rosstat-leaks.com/ — Rosstat-Melderegister-Auswertung

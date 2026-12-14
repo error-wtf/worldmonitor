@@ -111,7 +111,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
     }
     var host = window.__wmMapHost;
     if (!host || !host.addGeoJSONLayer) {
-      // KEIN DOM-dot-fallback mehr (operator: dots driften bei zoom + sehen scheiße).
+      // KEIN DOM-dot-fallback mehr (Lino: dots driften bei zoom + sehen scheiße).
       // Rendering gehört osm-native-v15.js — es wartet selbst auf die map.
       state.layer.querySelectorAll('.wm-osm-marker').forEach(function (m) { m.remove(); });
       return;
@@ -171,7 +171,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
           paint: { 'text-color': '#00e5ff' }
         });
         // einzel-punkte (unclustered):
-        // 30.10. (operator: 'symbole statt farben'): der circle-layer bleibt NUR als
+        // 30.10. (Lino: 'symbole statt farben'): der circle-layer bleibt NUR als
         // unsichtbare Klick-/Hit-Flaeche fuer die popups (map.on('click',
         // 'wm-osm-pois')) — opacity 0, kein stroke. Sichtbar ist das emoji.
         host.mapInstance.addLayer({
@@ -185,11 +185,11 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
             'circle-opacity': 0
           }
         });
-        // 28.10. (operator): kategorie-emoji je punkt — symbol statt nur farbe.
+        // 28.10. (Lino): kategorie-emoji je punkt — symbol statt nur farbe.
         try { ensureOsmEmojiLayers(host.mapInstance); } catch (eEm) { console.warn('[osm-overlay] emoji layer fail', eEm); }
-        // 27.10. (operator): permanente labels ENTFERNT — zu ueberladen.
+        // 27.10. (Lino): permanente labels ENTFERNT — zu ueberladen.
         // Der name steht im klick-popup (direkter DOM-listener unten).
-        // 27.10.: kein auto-zoom mehr beim cluster-klick (operator: 'bloeder zoom')
+        // 27.10.: kein auto-zoom mehr beim cluster-klick (Lino: 'bloeder zoom')
         // — aufschluesselung + kontrollierter zoom macht der direkte
         // DOM-listener unten (1. klick info, 2. klick zoom).
         host.mapInstance.on('mouseenter', 'wm-osm-clusters', function () { host.mapInstance.getCanvas().style.cursor = 'pointer'; });
@@ -251,7 +251,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
     }
   }
 
-  // === Regen-Radar + Aurora (30.10., operator): echte keyless-Layer ===
+  // === Regen-Radar + Aurora (30.10., Lino): echte keyless-Layer ===
   // Die alten Checkboxen waren Dekoration ohne Handler; ZustandPersistenz fehlte.
   var RAIN_API = 'https://api.rainviewer.com/public/weather-maps.json';
   var AURORA_API = 'https://services.swpc.noaa.gov/json/ovation_aurora_latest.json';
@@ -435,7 +435,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
     on(closeBtn, 'click', function () { setPanelOpen(false, host); });
     head.appendChild(headTitle); head.appendChild(closeBtn);
     panel.appendChild(head);
-    try { if (localStorage.getItem('wm-osm-panel-open') === '0') panel.style.display = 'none'; } catch (e) {}
+    try { if (localStorage.getItem('wm-osm-panel-open') !== '1') panel.style.display = 'none'; } catch (e) { panel.style.display = 'none'; }
 
     var count = el('div');
     count.id = 'wm-osm-count';
@@ -443,7 +443,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
     count.textContent = '0 POIs sichtbar';
     panel.appendChild(count);
 
-    // operator (08.10.): Farblegende — welche Farbe = welche Kategorie.
+    // Lino (08.10.): Farblegende — welche Farbe = welche Kategorie.
     var legend = el('div');
     legend.id = 'wm-osm-legend';
     legend.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:8px;font-size:10px;color:#9fb8b3;pointer-events:none;';
@@ -463,7 +463,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
     });
     panel.appendChild(legend);
 
-    // 28.10. (operator): ALLES AN / ALLES AUS knoepfe fuer alle osm-kategorien
+    // 28.10. (Lino): ALLES AN / ALLES AUS knoepfe fuer alle osm-kategorien
     var masterRow = document.createElement('div');
     masterRow.style.cssText = 'display:flex;gap:6px;margin:0 0 8px 0;';
     var setAllOsm = function (on) {
@@ -572,7 +572,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
         // hinfliegen zur gefundenen position (karte + globe):
         var latN = parseFloat(first.lat), lonN = parseFloat(first.lon);
         try {
-          // FIX (30.10., operator 'orts suche zoomt nicht dorthin'): maplibre
+          // FIX (30.10., Lino 'orts suche zoomt nicht dorthin'): maplibre
           // verlangt flyTo({center, zoom, duration}) — der alte Call
           // flyTo([lon,lat], 11, {...}) wurde still ignoriert.
           var mi2 = window.__wmMapHost && window.__wmMapHost.mapInstance;
@@ -593,7 +593,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
   function positionPanel(panel, host) {
     // panel hängt an document.body (renderer-wechsel-fest) → position:fixed,
     // rechte kante der karten-section suchen (fallback: fenster-rechts):
-    // operator (09.10.): z-index 4600 statt 70 — das Panel lag HINTER den status-/digest-
+    // Lino (09.10.): z-index 4600 statt 70 — das Panel lag HINTER den status-/digest-
     // panels (bis 999999): es öffnete unsichtbar = 'klick passiert nichts'.
     panel.style.cssText = 'position:fixed;z-index:4600;background:rgba(10,14,12,.96);border:1px solid rgba(0,229,255,.35);border-radius:6px;padding:8px 10px;font:11px/1.5 monospace;color:#cfeee8;max-width:280px;max-height:calc(100vh - 230px);overflow:auto;right:340px;top:190px;box-shadow:0 6px 24px rgba(0,0,0,.55);';
     var place = function () {
@@ -604,8 +604,8 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
         if (sec && sec.getBoundingClientRect) {
           var r = sec.getBoundingClientRect();
           if (r.width > 50) {
-            // viewport-clamp: panel darf nie halb ausserhalb liegen (operator-small screens)
-            // FIX (30.10., operator 'osm knopf reagiert nicht'): -195px — das Panel
+            // viewport-clamp: panel darf nie halb ausserhalb liegen (Lino-small screens)
+            // FIX (30.10., Lino 'osm knopf reagiert nicht'): -195px — das Panel
             // überlappte sonst den Karten-Dock (Q/OSM-Punkte) und blockierte sie.
             panel.style.left = Math.max(8, Math.min(r.right - 314, vw - 296) - 195) + 'px';
             panel.style.top = Math.max(60, Math.min(r.top + 80, vh - 400)) + 'px';
@@ -629,7 +629,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
     if (panel) {
       panel.style.display = open ? '' : 'none';
       if (open) {
-        // sofortiges SICHTBARES feedback (operator: 'klick passiert nichts'):
+        // sofortiges SICHTBARES feedback (Lino: 'klick passiert nichts'):
         try {
           panel.style.transition = 'none';
           panel.style.outline = '2px solid rgba(0,229,255,.9)';
@@ -650,7 +650,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
   /** Permanent toggle-button in der karten-header-leiste (neben 2D/3D). */
   function injectToggleButton(host) {
     if (document.getElementById('wm-osm-toggle-btn')) return;
-    // operator: knopf soll NEBEN dem EXIT News knopf in der dashboard-tablist sitzen.
+    // Lino: knopf soll NEBEN dem EXIT News knopf in der dashboard-tablist sitzen.
     var list = document.querySelector('.dashboard-tablist');
     var btn = el('button');
     btn.id = 'wm-osm-toggle-btn';
@@ -660,7 +660,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
     btn.type = 'button';
     btn.style.cssText = 'color:#00e5ff;font-weight:700;';
     on(btn, 'click', function () {
-      // operator (09.10.): direkter toggle (identische logik wie ⚙ OSM-Punkte button)
+      // Lino (09.10.): direkter toggle (identische logik wie ⚙ OSM-Punkte button)
       if (typeof toggleOsmPanel === 'function') { toggleOsmPanel(); return; }
       var panel = document.getElementById('wm-osm-panel');
       if (!panel) return;
@@ -669,7 +669,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
     });
     var reinsert = function () {
       // PanelTabBar.render() ruft replaceChildren → knopf fliegt raus bei JEDEM
-      // tab-wechsel. operator: OSM-knopf als ZWEITER knopf, DIREKT neben EXIT News:
+      // tab-wechsel. Lino: OSM-knopf als ZWEITER knopf, DIREKT neben EXIT News:
       if (!list || !list.isConnected) {
         list = document.querySelector('.dashboard-tablist');
         if (!list) return;
@@ -687,7 +687,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
       reinsert();
       if (tries > 40 && !document.getElementById('wm-osm-toggle-btn')) {
         // 20s ohne tablist: NOTFALL — schwebender knopf unten rechts, damit
-        // die OSM-einstellungen IMMER erreichbar sind (operator-fall 'fehlt ganz'):
+        // die OSM-einstellungen IMMER erreichbar sind (Lino-fall 'fehlt ganz'):
         btn.id = '';
         btn.style.cssText += ';position:fixed;bottom:14px;right:14px;z-index:90;background:rgba(10,14,12,.9);border:1px solid rgba(0,229,255,.4);border-radius:6px;padding:6px 12px;';
         document.body.appendChild(btn);
@@ -699,7 +699,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
 
   function init() {
     // KNOPF ZUERST — er hängt an der tab-leiste, nicht an der karte, und muss
-    // immer existieren (operator: 'knopf fehlt ganz'):
+    // immer existieren (Lino: 'knopf fehlt ganz'):
     injectToggleButton(null);
     var host = findMapHost();
     if (!host || host.getBoundingClientRect().width < 100) { setTimeout(init, 2000); return; }
@@ -707,7 +707,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
     if (isGlobeMode()) {
       // 3D/globe: native markers via GlobeMap — panel für kind-toggles behalten.
       buildPanel(host);
-      // FIX (operator 14:52): der return hat den DATEN-LOAD übersprungen — ohne
+      // FIX (Lino 14:52): der return hat den DATEN-LOAD übersprungen — ohne
       // state.all blieben CII-Panel-Counts leer und __wmGlobeSetOsm bekam nie Daten.
       loadOsmData();
       return;
@@ -741,7 +741,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
         });
       } catch (eC) {}
       var DEFAULT_ON = { power: 1, hospitals: 1, airports: 1, nuclear: 1, military: 1 };
-      // FIX (26.10., operator 'zeigt nicht alle punkte'): der Reset auf 5 Defaults
+      // FIX (26.10., Lino 'zeigt nicht alle punkte'): der Reset auf 5 Defaults
       // widersprach den Checkboxen (alle checked) — UI-Status gewinnt:
       // FIX (30.10., 'osm punkte unsichtbar'): HIER stand `panel.querySelector` —
       // `panel` existiert in diesem Scope NICHT (nur im Panel-Builder) → die
@@ -755,7 +755,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
         // ('ein haufen punkte fehlen'). Bis zum panel-sync gilt: sichtbar.
         state.visible[k] = cb2 ? !!cb2.checked : true;
       });
-      // FIX (30.10., operator 'osm ist buggy'): der 2D-Zaehler lief VOR der
+      // FIX (30.10., Lino 'osm ist buggy'): der 2D-Zaehler lief VOR der
       // visible-Init — state.visible war noch leer und der Zähler zeigte
       // dauerhaft '0 POIs sichtbar'. Jetzt NACH der Init:
       try {
@@ -834,11 +834,11 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
     document.addEventListener('DOMContentLoaded', init);
   } else init();
 
-// operator-Fallback (08.10.): EBENEN-Menue kann das Panel toggeln (setPanelOpen ist IIFE-intern).
-// operator (08.10.): eigener schwebender Button unten NEBEN "EXIT · News, Krypto & Rechte"
+// Lino-Fallback (08.10.): EBENEN-Menue kann das Panel toggeln (setPanelOpen ist IIFE-intern).
+// Lino (08.10.): eigener schwebender Button unten NEBEN "EXIT · News, Krypto & Rechte"
 // — oeffnet/schliesst das OSM-Kategorien-Panel (An/Aus einzelner Datenpunkt-Kategorien).
 function ensureFloatingOsmBtn() {
-  /* R10 (operator): Knopf wirkt nur in 2D/3D — er gehoert in den Karten-Dock
+  /* R10 (Lino): Knopf wirkt nur in 2D/3D — er gehoert in den Karten-Dock
      (#wm-map-control-dock, unter dem Wetter-Knopf). Der Dock versteckt sich im
      Windy-Modus automatisch und steht nie auf dem Ticker (er liegt im
      Karten-Header-Bereich). Fallback: alte Body-Position, nur ohne
@@ -869,7 +869,7 @@ function ensureFloatingOsmBtn() {
   }
 }
 setInterval(ensureFloatingOsmBtn, 4000);
-// operator (09.10.): toggle direkt als funktion — kein reload-fallback mehr (ictal
+// Lino (09.10.): toggle direkt als funktion — kein reload-fallback mehr (ictal
 // wirkte ein reload im hintergrund wie "nichts passiert"), keine event-indirection.
 function toggleOsmPanel() {
   var panel = document.getElementById('wm-osm-panel');
@@ -987,7 +987,7 @@ function showOsmPopupScreen(clientX, clientY, html, opts) {
   box.style.cssText = 'position:fixed;z-index:2147483647;left:' + Math.round(left) + 'px;top:' + Math.round(top) + 'px;transform:translate(-50%,-100%);font:11px/1.5 monospace;color:#cfeee8;background:#0a0e0c;border:1px solid rgba(0,229,255,.4);border-radius:4px;padding:7px 22px 7px 9px;max-width:260px;box-shadow:0 4px 14px rgba(0,0,0,.55);pointer-events:auto';
   box.innerHTML = html + '<div data-wm-osm-close role="button" aria-label="Schliessen" style="position:absolute;top:0;right:0;width:28px;height:28px;line-height:28px;text-align:center;color:#9fb8ad;cursor:pointer;font-size:16px">×</div>';
   document.body.appendChild(box);
-  // 27.10. (operator): erklaerflaeche darf NICHT von der wetter-karte (unten
+  // 27.10. (Lino): erklaerflaeche darf NICHT von der wetter-karte (unten
   // links, fester fleck) ueberdeckt werden -> raussschieben wenn kollision.
   try {
     var wx = document.querySelector('.wm-point-weather');
@@ -1047,7 +1047,7 @@ function bindGlobeClicks(tries) {
   if (!cont) { if (tries > 0) setTimeout(function () { bindGlobeClicks(tries - 1); }, 2000); return; }
   if (cont.__wmOsmGlobeClickBound) return;
   cont.__wmOsmGlobeClickBound = true;
-  // label-sweeper: neue marker sofort entlabeln (operator: sonst ueberladen)
+  // label-sweeper: neue marker sofort entlabeln (Lino: sonst ueberladen)
   try {
     sweepOsmLabels(cont);
     var mo = new MutationObserver(function () {
@@ -1080,7 +1080,7 @@ bindGlobeClicks(60);
 setInterval(function () { bindGlobeClicks(0); }, 4000);
 // 27.10. DIAGNOSE: tatsaechlichen client-zustand ans error-log melden,
 // damit fern-diagnose statt raten moeglich ist.
-// 27.10. (operator: 'popup wird ueberdeckt'): dauerhaftes stylesheet — das
+// 27.10. (Lino: 'popup wird ueberdeckt'): dauerhaftes stylesheet — das
 // popup gewinnt IMMER (max z, !important schlaegt inline-styles), und die
 // wetter-karte (re-appended sich selbst, z-war teils 2147483647) wird auf
 // 9000 festgenagelt — ueber karte+panels, unter dem popup.
@@ -1137,7 +1137,7 @@ var wmOsmDiag = function () {
 var protestState = { events: [], fetchedAt: 0 };
 
 function fetchProtests() {
-  // r37 (31.10., operator: 'osm proteste in der 2d nicht ordentlich gemapped'):
+  // r37 (31.10., Lino: 'osm proteste in der 2d nicht ordentlich gemapped'):
   // quelle vom kleinen lokalen backend (44-82 events, stark schwankende
   // kohorte — daher die "keine sichtbaren dots"-phasen) auf die offizielle
   // UNREST-API (https://www.unrest.network/developers) umgestellt — 2915
@@ -1177,7 +1177,7 @@ function fetchProtests() {
 setInterval(fetchProtests, 600000);
 setTimeout(fetchProtests, 4000);
 
-// 28.10. (operator): megaphone-icon statt orangener punkt
+// 28.10. (Lino): megaphone-icon statt orangener punkt
 var MEGAPHONE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">' +
   '<circle cx="12" cy="12" r="10.5" fill="rgba(10,14,12,.92)" stroke="rgba(255,159,67,.9)" stroke-width="1.4"/>' +
   '<g transform="translate(3.4,3.4) scale(0.72)">' +
@@ -1214,7 +1214,7 @@ function updateProtests2D() {
     var h = window.__wmMapHost;
     var m = h && h.mapInstance;
     if (!m || !m.getSource || m._removed) return;
-    // r40 (31.10., operator: 'die proteste sind in der 2d map wie im 3d map modus
+    // r40 (31.10., Lino: 'die proteste sind in der 2d map wie im 3d map modus
     // angeordnet — du musst das neu und doppelt programmieren, speziell fuer
     // die 2d map'): die 2d-bekam die 3d-logik-erscheinung (welt-kopien beim
     // rauszoom + 2948 ueberlappende symbole). Neu, 2d-spezifisch:
@@ -1311,7 +1311,7 @@ function updateProtests3D() {
     var reproj = function () {
       if (!protestsVisible()) { wrap.style.display = 'none'; return; }
       wrap.style.display = '';
-      // r50 (16.11., operator: 'proteste in der 2d map wie auf einem 3d globus'):
+      // r50 (16.11., Lino: 'proteste in der 2d map wie auf einem 3d globus'):
       // der 3d-dot-wrap ueberlebt den renderer-wechsel (container bleibt im
       // DOM, globe-instanz lebt weiter) und positionierte dots mit globe-
       // screencoords UEBER der flachen 2d-karte. Gate: dots nur noch bei
@@ -1336,7 +1336,7 @@ function updateProtests3D() {
     reproj();
     if (!cont.__wmProtestReproj) {
       cont.__wmProtestReproj = true;
-      // 30.10. (r24, operator 'punkte nicht fix, mitten im meer'): das 1.2s-interval
+      // 30.10. (r24, Lino 'punkte nicht fix, mitten im meer'): das 1.2s-interval
       // + throttle liess die dots bei auto-rotate HINTER der kugel zurück drift
       // in den ozean. Jetzt frame-genau: kontinuierlicher RAF-loop (40 dots ×
       // getScreenCoords ist trivial cheap).
@@ -1414,7 +1414,7 @@ function wmOsmDocClick(ev) {
     if (ev.clientX < rect.left || ev.clientX > rect.right
       || ev.clientY < rect.top || ev.clientY > rect.bottom) return;
     var pt = [ev.clientX - rect.left, ev.clientY - rect.top];
-    // r40e (31.10., operator: cams-Cluster in der 2d nicht auflistbar/pinnbar,
+    // r40e (31.10., Lino: cams-Cluster in der 2d nicht auflistbar/pinnbar,
     // keine Vorschau): die Webcam-Cluster sind DeckGL-Layer — liegt an der
     // Klick-Stelle ein Webcam-Feature, gehoert der Klick der App/Deck
     // (Liste + Pinnen + Vorschau). Der Overlay-Interceptor tritt zurueck,
@@ -1484,7 +1484,7 @@ function wmOsmDocClick(ev) {
       mDirect.__wmOsmCT = jetzt;
       if (nochmal) {
         var doZoom = function (zz) {
-          // 30.10. FIX (r23, operator 'zoomt raus statt rein'): stale cluster-daten
+          // 30.10. FIX (r23, Lino 'zoomt raus statt rein'): stale cluster-daten
           // koennen einen expansion-zoom UNTER dem aktuellen zoom liefern —
           // cluster-klick zoomt immer mindestens leicht rein.
           var cur = (typeof mDirect.getZoom === 'function') ? mDirect.getZoom() : 0;
@@ -1700,7 +1700,7 @@ document.addEventListener('keydown', function (ev) {
 // z7; darunter liefert rainviewer genau diesen 1,4KB-platzhalter). Der
 // RUNTIME-layer (rain-layer.js) hat maxzoom:7 — der NATIVE bundle-layer
 // (deck-stack fetchAndApplyRadar) baute {z}-urls OHNE clamp → placeholders
-// bei karten-zoom > 7 (bewiesen: operators belarus-view z9-11, zwei kacheln).
+// bei karten-zoom > 7 (bewiesen: linos belarus-view z9-11, zwei kacheln).
 // FIX: jede raster-source mit rainviewer-tiles ohne maxzoom<8 wird mit
 // maxzoom:7 neu angelegt; abhaengige raster-layer mit ihren original-paint/
 // layout-props wieder angehaengt. Das radar bleibt voll sichtbar — maplibre
@@ -1732,7 +1732,7 @@ function wmClampRainviewerSources(m) {
     }
   } catch (e) { console.warn('[osm-overlay] rainviewer clamp', e && e.message); }
 }
-// r41 (31.10., operator-Screenshot: 'Zoom Level Not Supported' KEHRTE zurueck):
+// r41 (31.10., Lino-Screenshot: 'Zoom Level Not Supported' KEHRTE zurueck):
 // (a) der 5-s-Clamp liess bis zu 5 s Platzhalter-Kacheln sichtbar (die App
 // erneuert die Rain-Sources periodisch ohne maxzoom-Clamp) — Interval auf
 // 1,5 s verengt. (b) die Platzhalter sind PNG-Kacheln (kein DOM-Text) —
@@ -1755,7 +1755,7 @@ setInterval(function () {
   } catch (eI) {}
 }, 1500);
 
-// 30.10. (r27, operator: 'keine zoom warnungen die wir vor nem monat abgeschafft
+// 30.10. (r27, Lino: 'keine zoom warnungen die wir vor nem monat abgeschafft
 // haben') ENDGUETIGER 'Zoom Level Not Supported'-KILLER: die meldung kam
 // nicht aus dem aktuellen code (grep dist+assets leer) sondern aus einem
 // DOM-element — quelle unklar (alter cache-stand einer bundle-version).

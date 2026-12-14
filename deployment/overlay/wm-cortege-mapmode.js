@@ -2,7 +2,7 @@
   'use strict';
   var ID='wmCortegeMapmode';
   if (window[ID]) return; window[ID]=1;
-  /* v20261030-r32 (operator: 'unsere bessere 2d map als protest karte, alle
+  /* v20261030-r32 (Lino: 'unsere bessere 2d map als protest karte, alle
    * sources kombiniert'): der PROTEST-button ist jetzt NATIV — unsere
    * 2D-maplibre-karte mit GDELT-protesten + cortege-events + cortege-live-
    * meldungen (wm-protest-live.js), frankreich-fokus per flyTo.
@@ -80,7 +80,7 @@
   }
 
   // ---------- PROTEST (r35: eigenstaendige protest-karte) ----------
-  // operator 30.10.26: 'nur die map-art von der 2d map uebernehmen, nicht die
+  // Lino 30.10.26: 'nur die map-art von der 2d map uebernehmen, nicht die
   // 2d map umbauen' — der PROTEST-button zeigt die eigenstaendige
   // protest-map.html (maplibre, eigene instanz, alle quellen: GDELT global,
   // cortège-live + -termine, adsb.fi-militär, police.uk). Die haupt-2d-map

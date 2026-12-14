@@ -1,5 +1,5 @@
 /* OC-Index (ocindex.net, GI-TOC) als Karten-Modus 'OCX'.
-   28.10.3 (operator: 'muss im tab embed sein, nicht vollbild'): das iframe wird
+   28.10.3 (Lino: 'muss im tab embed sein, nicht vollbild'): das iframe wird
    PIXELGENAU über den echten kartenbereich gelegt — gefunden über den
    maplibre/deckgl-canvas (nicht über fragilige container-klassennamen, die
    je nach layout anders matchen). position:fixed mit den koordinaten des
@@ -40,7 +40,7 @@
      .map-container (bei mehreren kandidaten gewinnt der echte — layout-
      unabhaengig, keine fragilen first-match-annahmen mehr). */
   /* kartenbereich als UNION aller sichtbaren karten-flaechen — die app
-     haelt 2D und 3D als GETRENNTE karten (operator), beide im DOM. union
+     haelt 2D und 3D als GETRENNTE karten (Lino), beide im DOM. union
      deckt alle sichtbaren instanzen ab, egal welcher tab aktiv ist. */
   function findMapAreas() {
     var rects = [];

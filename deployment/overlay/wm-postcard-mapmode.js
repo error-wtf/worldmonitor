@@ -5,7 +5,7 @@
   var iframe=null, postcardActive=false, btn=null, modeWired=false, lastActive=null;
 
   // Tessera-Postkarte (University of Cambridge, tee.cl.cam.ac.uk) als
-  // 9. Karten-Modus (11.11.2026, operator). Die Seite wird auf beiden Instanzen
+  // 9. Karten-Modus (11.11.2026, Lino). Die Seite wird auf beiden Instanzen
   // (exit-matrix.net + Offline-Fallback :8090) unter /worldmapp/tee/
   // proxied (nginx-Location, IPv4-erzwungen). Zentrale Exklusivitaet:
   // wm-mapmode-guard.js schliesst vor dem Handler alle Overlay-iframes.

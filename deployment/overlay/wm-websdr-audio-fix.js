@@ -1,4 +1,4 @@
-/* wm-websdr-audio-fix.js v2 — Autoplay-Brücke + AUTO-Bootstrap (01.11., operator:
+/* wm-websdr-audio-fix.js v2 — Autoplay-Brücke + AUTO-Bootstrap (01.11., Lino:
  * 'viele websdr haben keinen wasserfall oder audio').
  * v1: '🔊 Ton starten'-Button neben jedem WebSDR-iframe (Geste-Reload).
  * v2 NEU: automatischer Bootstrap je Receiver-iframe (same-origin via Proxy):

@@ -41,7 +41,7 @@
     '.panel:has(.gnews-feed-mine) > .gnews-feed,.panel:has(.gnews-feed-mine) .gnews-feed:not(.gnews-feed-mine){display:none !important;}',
     '.panel:has(.gnews-feed-mine) .gnews-status{display:none !important;}',
     // brief-panel:
-    '.wm-worldbrief{padding:10px 14px;overflow:auto;height:100%;}',
+    '/* wm-contrast-fix */ .wm-worldbrief a{color:var(--text,#e2e8f0) !important;} .wm-worldbrief .wm-wb-src,.wm-worldbrief small{color:var(--text-dim,#94a3b8) !important;} .wm-worldbrief{padding:10px 14px;overflow:auto;height:100%;}',
     '.wm-worldbrief h4{margin:8px 0 4px;color:#4cc9f0;font-size:13px;}',
     '.wm-worldbrief a{color:#cdd8e8;text-decoration:none;font-size:13.5px;line-height:1.45;display:block;margin:6px 0;}',
     '.wm-worldbrief a:hover{color:#fff;}',

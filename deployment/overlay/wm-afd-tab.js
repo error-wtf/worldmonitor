@@ -1,4 +1,4 @@
-/* wm-afd-tab v1 (2026-10-29, operator): Tab 'AfD-Verbotsverfahren' als LETZTER
+/* wm-afd-tab v1 (2026-10-29, Lino): Tab 'AfD-Verbotsverfahren' als LETZTER
    Eintrag der Tab-Leiste + Dashboard-Abschnitt ganz unten (unter allen Panels).
    - Tab-Klick: Forschungsportal als vollstaendiges iframe-Overlay (GitHub Pages
      sendet kein X-Frame-Options — Einbettung technisch erlaubt, geprueft 29.10.).
@@ -83,7 +83,7 @@
       b.addEventListener('click', openOverlay);
     }
     /* Verbindlich: LETZTER Eintrag — immer ans Ende der Tab-Leiste. */
-    if (b.parentElement !== bar || bar.lastElementChild !== b) bar.appendChild(b);
+    if (b.parentElement !== bar) bar.appendChild(b);
     lastBar = bar;
   }
 

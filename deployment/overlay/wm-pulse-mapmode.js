@@ -5,7 +5,7 @@
   var iframe=null, pulseActive=false, btn=null, modeWired=false, lastActive=null;
 
   // Copernicus Climate Pulse (https://pulse.climate.copernicus.eu) als
-  // Karten-Modus (11.11.2026, operator): Near-realtime globale Luft-/Meertempe-
+  // Karten-Modus (11.11.2026, Lino): Near-realtime globale Luft-/Meertempe-
   // ratur + ENSO (ERA5, C3S/ECMWF). Die Route /embed/map ist die offizielle
   // Embed-Seite und sendet CSP frame-ancestors * OHNE X-Frame-Options —
   // direkt iframe-bar, kein Proxy noetig (gemessen 11.11.). Startseite '/'

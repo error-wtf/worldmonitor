@@ -9,6 +9,9 @@
 > - `docs/EXIT-SELFHOST-FIXES-2026-11-15.md` and `docs/EXIT-SELFHOST-FIXES-2026-11-16.md` — measured verification (449/489 receiver routes, bridge behavior, overlay runtime, relict fixes)
 > - `deployment/overlay/osm-overlay.js` — 2D/3D protest+POI overlay at r50: 3D protest-dot gate so the flat map never renders globe-anchored markers (playwright-verified on both instances)
 > - **Map stack** — full map modes `2D` flat, `3D` CII globe and `God's-Eye` photoreal 3D (GEV), plus embedded sub-maps: Windy, weather radar, WebSDR receiver map, unrest and sporen embeds
+> - `deployment/mcp-selfhost.mjs` + `deployment/mcp-omni-federation.mjs` — **WorldMap OMNI-MCP v4.0.0** (163 read-only tools combining WorldMap, EXIT-News, GEV OSINT, and federated intelligence streams)
+> - `news-intel/` + `deployment/news.html` + `deployment/refresh-tagesreport-json.mjs` — **EXIT-News Global News Intelligence Portal** (74 regional/thematic portals, 2,482 sources, RSS/Atom/OPML, live SQLite Tagesreport, and built-in **Google Translate** across all news pages for 250 languages)
+> - `src-tauri/sidecar/local-api-server.mjs` + `deployment/overlay/` + `deployment/nginx/` — self-healing `/api/windy-player`, hardened `/api/rss-proxy` (cache + Cloudflare fallback), self-hosted `unrest-map.html`, Fraunhofer ISE Energy-Charts & OpenInfraMap Noto proxies, full Pro self-host unlock, and 34 sorted Live-News channels
 > - [Releases](https://github.com/error-wtf/worldmonitor/releases/tag/worldmap-apks-v1.6) — companion Android WebView app (WorldMap v1.0 – v1.7, latest asset per release listing)
 >
 > Everything below this banner is upstream World Monitor (AGPL v3). This fork is not the official site.

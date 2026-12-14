@@ -86,7 +86,7 @@
     var slot = null;
     // Prefer a row on phones. Crowded open panels may need a compact 2px
     // outside gap; button spacing stays 6px and existing HUD stays untouched.
-    /* R10c (operator): FESTE Ausrichtung 'column' (Knöpfe untereinander, unter dem
+    /* R10c (Lino): FESTE Ausrichtung 'column' (Knöpfe untereinander, unter dem
        Ebenen-Knopf). Das alte Probe-Fitting toggelte flexDirection row/column am
        Live-Dock durch — die Knöpfe flackerten zwischen 'neben' und 'unter' dem
        Ebenen-Knopf und der Dock sprang zwischen Positionen. */
@@ -111,13 +111,13 @@
       candidates.sort(function (a, b) { return a.score - b.score; });
       return !!slot;
     });
-    /* R10d (operator): Dock FEST an der rechten Kartenkante unten — keine
+    /* R10d (Lino): Dock FEST an der rechten Kartenkante unten — keine
        Slot-Suche mehr, verdeckt nichts (Legende/Fullscreen/Ticker frei). */
     dockStyle('left', 'auto');
     dockStyle('right', '44px');
     dockStyle('top', 'auto');
     dockStyle('top', '10px');
-    /* 29.10. R3 (operator): root sichtbar => Dock SICHTBAR, auch ohne freien Slot
+    /* 29.10. R3 (Lino): root sichtbar => Dock SICHTBAR, auch ohne freien Slot
        (versteckter Wetter-Button zaehlt als FAIL). */
     dockStyle('visibility', 'visible');
   }

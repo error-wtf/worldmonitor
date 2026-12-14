@@ -7,7 +7,7 @@
    - Animation: requestAnimationFrame statt CSS-Keyframes — die App setzt bei
      document.hidden die Body-Klasse "animations-paused" (und bleibt bei einem
      verpassten visibilitychange-Event HAENGEN): CSS-Animationen frieren dann
-     dauerhaft ein (operators "Ticker fehlt"). rAF ist davon unberuehrt.
+     dauerhaft ein (Linos "Ticker fehlt"). rAF ist davon unberuehrt.
    - Watchdog: raeumt die haengengebliebene Klasse weg, wenn der Tab sichtbar
      ist (konsistent mit der App-Logik classList.toggle(..., document.hidden)).
    Klick auf LIVE = Pause/Weiter; Doppelklick = ausblenden (localStorage

@@ -1,7 +1,7 @@
 /* EXIT point weather — on-demand data, no geolocation or location history. */
 (function (root) {
   'use strict';
-  /* 29.10. Nacht (operator): SPAMM-FIX — nur EINE Instanz. Konkurrierende Instanzen
+  /* 29.10. Nacht (Lino): SPAMM-FIX — nur EINE Instanz. Konkurrierende Instanzen
      (Doppel-Injection, Restore-Scripts) erzeugten staendig neue Wetter-Toggles
      im Dock (298+ Klone beobachtet). [R4c: am richtigen Ort — war versehentlich
      im Kartenklick-Callback gelandet und hat die Wetter-Card komplett blockiert.] */
@@ -84,7 +84,7 @@
   function mount() {
     mountTimer = null;
     var h = host();
-    /* R4d (operator): FRUEH-AUS — wenn derselbe Host noch da ist und das Toggle
+    /* R4d (Lino): FRUEH-AUS — wenn derselbe Host noch da ist und das Toggle
        verbunden ist, darf mount NICHTS tun. Ohne diese Zeile wurde bei jeder
        DOM-Mutation entfernt + neu erstellt (Spamm/Flackern des Wetter-Knopfs). */
     if (h && mountedHost && mountedHost.container === h.container && toggle && toggle.isConnected) return;
@@ -356,7 +356,7 @@
   root.addEventListener('resize',fit);
   root.addEventListener('wm-map-host-ready',scheduleMount);
   var lastScan = 0, scanTimer = null;
-    /* R3d (operator): Selbstheil — nach dem Karten-Boot tauchte der Toggle nicht auf,
+    /* R3d (Lino): Selbstheil — nach dem Karten-Boot tauchte der Toggle nicht auf,
      weil der Observer das Karten-Init-Ereignis verpasste. Ein leichter Intervall
      garantiert: ohne verbundenen Toggle wird nachgemountet. */
   setInterval(function () {

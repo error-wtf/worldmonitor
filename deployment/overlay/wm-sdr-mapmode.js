@@ -32,7 +32,7 @@
   }
 
 
-  // Origin-Link (operator 12.10.2026): sichtbarer Link zur Original-Seite beim Embed.
+  // Origin-Link (Lino 12.10.2026): sichtbarer Link zur Original-Seite beim Embed.
   var olink=null;
   function ensureOriginLink(ms){
     if(olink && olink.isConnected) return olink;

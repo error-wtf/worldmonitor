@@ -1,15 +1,15 @@
 // Full native dashboard; companion data never hides or resizes its panels.
 // Theme follows the app default (worldmonitor.app template) - no forced override.
+// Updated 2026-12-08: Moved bottom EXIT-News button into top .dashboard-tablist right behind AfD-Verbotsverfahren as "NEWS".
 
-// --- EXIT News als echter Tab in der Dashboard-Tab-Leiste ---
-// Distro marks: Simple Icons (CC0 project); logos identify their respective projects.
 function wmLinuxSimLinks(){
+ if(document.getElementById('wm-linux-simulator-links'))return;
  const list=document.querySelector('.dashboard-tablist');
- if(!list||list.querySelector('#wm-linux-simulator-links'))return;
+ if(!list)return;
  const group=document.createElement('span');
  group.id='wm-linux-simulator-links';
  group.className='dashboard-tab-label';
- group.style.cssText='display:inline-flex;align-items:center;gap:2px;flex-shrink:0;padding:0';
+ group.style.cssText='display:inline-flex;align-items:center;align-self:center;gap:4px;flex-shrink:0;padding:0 4px;margin-left:6px;order:9999;';
  group.setAttribute('role','group');
  group.setAttribute('aria-label','Linux simulators on meuLinux');
  const ns='http://www.w3.org/2000/svg';
@@ -34,51 +34,203 @@ function wmLinuxSimLinks(){
  list.append(group);
 }
 
-function exitNewsTab(){
+function openExitNewsDialog(){
+ const lang=(new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'de').slice(0,2);
+ const liveDialog=document.getElementById('exit-companion');
+ if(!(liveDialog instanceof HTMLDialogElement))return;
+ const liveFrame=liveDialog.querySelector('iframe');
+ if(liveFrame&&!liveFrame.getAttribute('src'))liveFrame.src='/worldmapp/news.html?lang='+lang;
+ if(!liveDialog.open)liveDialog.showModal();
+}
+
+function ensureNewsTopButton(){
  wmLinuxSimLinks();
- if(document.getElementById('exit-news-tab'))return;
+ // Remove legacy duplicate tab & legacy floating bottom button if present
+ const oldTab=document.getElementById('exit-news-tab');
+ if(oldTab)oldTab.remove();
+ const oldFloat=document.getElementById('exit-companion-button');
+ if(oldFloat)oldFloat.remove();
+
  const list=document.querySelector('.dashboard-tablist');
  if(!list)return;
- const tab=document.createElement('button');
- tab.id='exit-news-tab';
- tab.className='dashboard-tab-label';
- tab.type='button';
- tab.textContent='EXIT News';
- tab.title='EXIT News — Nachrichten, Krypto & Rechte';
- tab.addEventListener('click',()=>{
-  const btn=document.getElementById('exit-companion-button');
-  if(btn)btn.click();
-  else if(window.__exitCompanionOpen)window.__exitCompanionOpen();
- });
- list.appendChild(tab);
- // Observer falls die tablist spaeter neu gerendert wird:
- new MutationObserver(()=>{if(!document.getElementById('exit-news-tab')&&list.isConnected){list.appendChild(tab);}}).observe(list,{childList:true});
+ let btn=document.getElementById('wm-news-tab-btn');
+ if(!btn){
+  btn=document.createElement('button');
+  btn.id='wm-news-tab-btn';
+  btn.type='button';
+  btn.textContent='NEWS';
+  btn.title='EXIT-News — Nachrichten, Krypto, Wetter & Portale';
+  btn.setAttribute('aria-haspopup','dialog');
+  btn.style.cssText='margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid #2c4557;' +
+    'background:#10161d;color:#60dcb4;font:700 11px monospace;cursor:pointer;white-space:nowrap;flex-shrink:0;';
+  btn.addEventListener('click',openExitNewsDialog);
+ }
+ // Keep NEWS directly behind AfD-Verbotsverfahren, and OS simulator links (#wm-linux-simulator-links) right behind NEWS at the very end!
+ const afd=document.getElementById('wm-afd-tab-btn');
+ if(afd&&afd.parentElement===list){
+  if(afd.nextElementSibling!==btn)list.insertBefore(btn,afd.nextElementSibling);
+ }else if(btn.parentElement!==list){
+  list.appendChild(btn);
+ }
+ const osLinks=document.getElementById('wm-linux-simulator-links');
+ if(osLinks){
+  if(osLinks.parentElement!==list||list.lastElementChild!==osLinks)list.appendChild(osLinks);
+ }
 }
 
 function exitCompanion(){
  if(!document.body)return;
  const lang=(new URLSearchParams(location.search).get('lang')||document.documentElement.lang||'de').slice(0,2);
  const text=(de,it,en)=>({de,it,en}[lang]||de);
- if(document.getElementById('exit-companion-button'))return;
- const button=document.createElement('button');button.id='exit-companion-button';button.textContent=text('EXIT · News, Krypto & Rechte','EXIT · Notizie, cripto e diritti','EXIT · News, crypto & rights');button.setAttribute('aria-haspopup','dialog');
- const dialog=document.createElement('dialog');dialog.id='exit-companion';dialog.setAttribute('aria-label','Welt, Deutschland, Italien, Kryptokurse und Wetter');
- const close=document.createElement('button');close.id='exit-companion-close';close.textContent=text('Schließen ×','Chiudi ×','Close ×');
- const frame=document.createElement('iframe');frame.title='Nachrichten, Kryptokurse und Wetter';
- new MutationObserver(()=>{const l=document.documentElement.lang.slice(0,2);button.textContent=({de:'EXIT · News, Krypto & Rechte',it:'EXIT · Notizie, cripto e diritti',en:'EXIT · News, crypto & rights'}[l]||'EXIT · News');close.textContent=({de:'Schließen ×',it:'Chiudi ×',en:'Close ×'}[l]||'Close ×');if(frame.hasAttribute('src'))frame.src='/worldmapp/news.html?lang='+l;}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- dialog.append(close,frame);document.body.append(button,dialog);
- document.addEventListener('click',event=>{
-  const target=event.target instanceof Element?event.target:null;
-  const liveDialog=document.getElementById('exit-companion');
-  if(!(liveDialog instanceof HTMLDialogElement))return;
-  if(target?.closest('#exit-companion-close')){liveDialog.close();return;}
-  if(!target?.closest('#exit-companion-button'))return;
-  const liveFrame=liveDialog.querySelector('iframe');
-  if(liveFrame&&!liveFrame.getAttribute('src'))liveFrame.src='/worldmapp/news.html?lang='+(document.documentElement.lang||lang).slice(0,2);
-  liveDialog.showModal();
- });
- exitNewsTab();
- // falls die tablist spaeter mountet:
- const tabObs=new MutationObserver(()=>{exitNewsTab();});
- tabObs.observe(document.body,{childList:true,subtree:true});
+ if(!document.getElementById('exit-companion')){
+  const dialog=document.createElement('dialog');
+  dialog.id='exit-companion';
+  dialog.setAttribute('aria-label','EXIT-News · Welt, Deutschland, Italien, Frankreich, Spanien, Krypto und Wetter');
+  const bar=document.createElement('div');
+  bar.id='exit-companion-bar';
+  const portalLink=document.createElement('a');
+  portalLink.href='/news';
+  portalLink.target='_blank';
+  portalLink.rel='noopener';
+  portalLink.textContent='⚡ Vollportal /news ↗';
+  portalLink.style.cssText='color:#60dcb4;font:600 12px monospace;text-decoration:none;padding:4px 10px;border:1px solid #2c4a46;border-radius:6px;background:#10241f;';
+  const close=document.createElement('button');
+  close.id='exit-companion-close';
+  close.type='button';
+  close.textContent=text('Schließen ×','Chiudi ×','Close ×');
+  bar.append(portalLink,close);
+  const frame=document.createElement('iframe');
+  frame.title='EXIT-News · Nachrichten, Kryptokurse und Wetter';
+  new MutationObserver(()=>{
+   const l=document.documentElement.lang.slice(0,2);
+   close.textContent=({de:'Schließen ×',it:'Chiudi ×',en:'Close ×'}[l]||'Close ×');
+   if(frame.hasAttribute('src'))frame.src='/worldmapp/news.html?lang='+l;
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  dialog.append(bar,frame);
+  document.body.append(dialog);
+  document.addEventListener('click',event=>{
+   const target=event.target instanceof Element?event.target:null;
+   const liveDialog=document.getElementById('exit-companion');
+   if(!(liveDialog instanceof HTMLDialogElement))return;
+   if(target?.closest('#exit-companion-close')){liveDialog.close();return;}
+   if(target===liveDialog){liveDialog.close();return;}
+  });
+ }
+ window.__exitCompanionOpen=openExitNewsDialog;
+ ensureNewsTopButton();
+ setInterval(ensureNewsTopButton,2000);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',exitCompanion,{once:true});else exitCompanion();
+
+// Custom 18px pointer-captured middle scrollbar for #panelsGrid (desktop split-view; never touches map!)
+function initPanelsScrollbar(){
+ if(window.__wmPanelsScrollbarInit)return;
+ window.__wmPanelsScrollbarInit=true;
+ const rail=document.createElement('div');
+ rail.id='wm-panels-scrollbar';
+ rail.className='is-hidden';
+ rail.setAttribute('aria-label','Panels Scrollbar');
+ const btnUp=document.createElement('button');
+ btnUp.type='button';btnUp.className='wm-sb-btn';btnUp.textContent='▲';btnUp.title='Nach oben scrollen';
+ const track=document.createElement('div');
+ track.className='wm-sb-track';
+ const thumb=document.createElement('div');
+ thumb.className='wm-sb-thumb';
+ track.appendChild(thumb);
+ const btnDown=document.createElement('button');
+ btnDown.type='button';btnDown.className='wm-sb-btn';btnDown.textContent='▼';btnDown.title='Nach unten scrollen';
+ rail.append(btnUp,track,btnDown);
+ document.body.appendChild(rail);
+
+ let dragging=false,dragStartY=0,dragStartScroll=0,holdTimer=null;
+ let boundGrid=null;
+
+ function getGrid(){return document.getElementById('panelsGrid');}
+
+ function sync(){
+  const g=getGrid();
+  if(!g||window.innerWidth<=768){rail.classList.add('is-hidden');return;}
+  const r=g.getBoundingClientRect();
+  const maxScroll=g.scrollHeight-g.clientHeight;
+  if(r.width<120||r.height<120||maxScroll<=4){rail.classList.add('is-hidden');return;}
+  rail.classList.remove('is-hidden');
+  rail.style.left=Math.round(r.right-18)+'px';
+  rail.style.top=Math.round(r.top)+'px';
+  rail.style.height=Math.round(r.height)+'px';
+  const trackH=Math.max(40,track.clientHeight||(r.height-40));
+  const thumbH=Math.max(54,Math.min(trackH*0.5,Math.round((g.clientHeight/g.scrollHeight)*trackH)));
+  const maxThumbTop=Math.max(1,trackH-thumbH);
+  const ratio=Math.max(0,Math.min(1,g.scrollTop/maxScroll));
+  thumb.style.height=thumbH+'px';
+  thumb.style.top=Math.round(ratio*maxThumbTop)+'px';
+  if(boundGrid!==g){
+   boundGrid=g;
+   g.addEventListener('scroll',sync,{passive:true});
+  }
+ }
+
+ thumb.addEventListener('pointerdown',e=>{
+  const g=getGrid();if(!g)return;
+  e.preventDefault();e.stopPropagation();
+  dragging=true;dragStartY=e.clientY;dragStartScroll=g.scrollTop;
+  thumb.classList.add('is-dragging');
+  try{thumb.setPointerCapture(e.pointerId);}catch{}
+ });
+ thumb.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const g=getGrid();if(!g)return;
+  const maxScroll=Math.max(1,g.scrollHeight-g.clientHeight);
+  const trackH=Math.max(40,track.clientHeight);
+  const thumbH=thumb.offsetHeight||54;
+  const maxThumbTop=Math.max(1,trackH-thumbH);
+  const dy=e.clientY-dragStartY;
+  g.scrollTop=Math.max(0,Math.min(maxScroll,dragStartScroll+(dy/maxThumbTop)*maxScroll));
+  sync();
+ });
+ const endDrag=e=>{
+  if(!dragging)return;
+  dragging=false;
+  thumb.classList.remove('is-dragging');
+  try{thumb.releasePointerCapture(e.pointerId);}catch{}
+ };
+ thumb.addEventListener('pointerup',endDrag);
+ thumb.addEventListener('pointercancel',endDrag);
+
+ track.addEventListener('pointerdown',e=>{
+  if(e.target===thumb)return;
+  const g=getGrid();if(!g)return;
+  e.preventDefault();
+  const tr=track.getBoundingClientRect();
+  const thumbH=thumb.offsetHeight||54;
+  const clickY=Math.max(0,Math.min(tr.height-thumbH,e.clientY-tr.top-thumbH/2));
+  const ratio=clickY/Math.max(1,tr.height-thumbH);
+  g.scrollTop=Math.round(ratio*(g.scrollHeight-g.clientHeight));
+  sync();
+ });
+
+ function startStep(dir){
+  const step=()=>{const g=getGrid();if(g){g.scrollTop+=dir*320;sync();}};
+  step();
+  clearInterval(holdTimer);
+  holdTimer=setInterval(step,110);
+ }
+ function stopStep(){clearInterval(holdTimer);holdTimer=null;}
+ btnUp.addEventListener('pointerdown',e=>{e.preventDefault();startStep(-1);});
+ btnDown.addEventListener('pointerdown',e=>{e.preventDefault();startStep(1);});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>{
+  btnUp.addEventListener(ev,stopStep);
+  btnDown.addEventListener(ev,stopStep);
+ });
+
+ rail.addEventListener('wheel',e=>{
+  const g=getGrid();if(!g)return;
+  e.preventDefault();
+  g.scrollTop+=e.deltaY;
+  sync();
+ },{passive:false});
+
+ window.addEventListener('resize',sync);
+ setInterval(sync,500);
+ sync();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initPanelsScrollbar,{once:true});else initPanelsScrollbar();

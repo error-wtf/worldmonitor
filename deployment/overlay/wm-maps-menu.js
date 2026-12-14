@@ -1,4 +1,4 @@
-/* WM Maps-Ausklapp-Menü (r36) — operator 30.10.26: 'baue wegen den vielen maps
+/* WM Maps-Ausklapp-Menü (r36) — Lino 30.10.26: 'baue wegen den vielen maps
  * die maps auswahl als ausklapp menu um'. Die #mapDimensionToggle-Leiste
  * wird zum aufklappbaren Panel hinter einem '🗺 MAPS ▾'-Knopf. Die Buttons
  * selbst bleiben unangetastet (gleiche Elemente/Klassen → Suite-Selektoren
@@ -50,14 +50,32 @@
       '#wm-maps-menu{position:relative;display:inline-flex;z-index:1300;}' +
       '#mapDimensionToggle{display:none;flex-direction:column;align-items:stretch;position:absolute;top:100%;left:0;margin-top:6px;min-width:132px;max-height:72vh;overflow-y:auto;background:rgba(10,14,12,.97);border:1px solid rgba(0,229,255,.25);border-radius:8px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.55);z-index:9999;}' +
       '#mapDimensionToggle.open{display:flex;}' +
-      '#mapDimensionToggle .map-dim-btn{width:100%;text-align:left;margin:2px 0;white-space:nowrap;}' +
+      '#mapDimensionToggle .map-dim-btn{width:100%;text-align:left;margin:2px 0;white-space:nowrap;display:flex;align-items:center;gap:0;padding:4px 8px;}' +
+      '#mapDimensionToggle .map-dim-btn[data-wm-icon]::before{content:attr(data-wm-icon);display:inline-block;width:20px;text-align:center;margin-right:7px;flex-shrink:0;font-style:normal;}' +
       '#wm-maps-toggle .wm-act{color:#00e5ff;font-weight:600;}';
     (document.head || document.documentElement).appendChild(st);
 
+    var ICONS = {
+      '2D': '🗺️', '3D': '🌍', 'GODSEYE': '👁️', 'WETTER': '🌦️', 'WINDY': '💨',
+      'PILZE': '🍄', 'OCX': '⚖️', 'MAFIA': '🕵️', 'CORTEGE': '🚘', 'PROTEST': '✊',
+      'ICE': '🧊', 'BRD': '🚨', 'UNREST': '🔥', 'RADAR': '📡', 'SDR': '📻',
+      'ROUTE': '🧭', 'STROM': '⚡', 'ENERGY': '🔌', 'GRID': '🗼',
+      'TESSERA': '🛰️', 'WID': '📊', 'PULSE': '💓'
+    };
+    function applyIcons() {
+      Array.prototype.slice.call(bar.children).forEach(function (b) {
+        var k = (b.textContent || '').trim().toUpperCase();
+        var ic = ICONS[k];
+        if (ic && b.getAttribute('data-wm-icon') !== ic) b.setAttribute('data-wm-icon', ic);
+      });
+    }
     function label() {
+      applyIcons();
       var act = bar.querySelector('.map-dim-btn.active');
-      tg.innerHTML = '🗺 ' + (act ? '<span class="wm-act"></span>' : 'MAPS') + ' ▾';
-      if (act) tg.querySelector('.wm-act').textContent = act.textContent.trim();
+      var txt = act ? act.textContent.trim() : '';
+      var ic = (act && ICONS[txt.toUpperCase()]) || '🗺️';
+      tg.innerHTML = ic + ' ' + (act ? '<span class="wm-act"></span>' : 'MAPS') + ' ▾';
+      if (act) tg.querySelector('.wm-act').textContent = txt;
     }
     function setOpen(o) {
       bar.classList.toggle('open', !!o);
@@ -79,12 +97,13 @@
     // aktiver-modus-wechsel auch von außen (app setzt .active selbst)
     new MutationObserver(label).observe(bar, { attributes: true, subtree: true, attributeFilter: ['class'] });
 
-    // r39 (31.10., operator): feste inhalts-sortierung der kartenliste —
+    // r39 (31.10., Lino): feste inhalts-sortierung der kartenliste —
     // 2D/3D zuerst, dann wetter/windy/pilze, ocx/mafia, dann die
     // protest/polizei-gruppe und der technische rest. Unbekannte buttons
     // wandern ans ende.
     var ORDER = ['2D', '3D', 'GODSEYE', 'WETTER', 'WINDY', 'PILZE', 'OCX', 'MAFIA',
-      'CORTEGE', 'PROTEST', 'ICE', 'BRD', 'UNREST', 'RADAR', 'SDR'];
+      'CORTEGE', 'PROTEST', 'ICE', 'BRD', 'UNREST', 'RADAR', 'SDR', 'ROUTE',
+      'STROM', 'ENERGY', 'GRID', 'TESSERA', 'WID', 'PULSE'];
     var sortT = null;
     function sortBar() {
       var btns = {}, rest = [];
@@ -96,7 +115,7 @@
       var moved = false;
       ORDER.forEach(function (k) { if (btns[k]) { bar.appendChild(btns[k]); moved = true; } });
       rest.forEach(function (b) { bar.appendChild(b); moved = true; });
-      if (moved) label();
+      applyIcons(); if (moved) label();
     }
     var sortMo = new MutationObserver(function () {
       if (sortT) return;

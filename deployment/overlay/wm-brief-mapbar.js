@@ -5,7 +5,7 @@
  *   Fenster über dem fullscreen Brief-Panel bleibt statt unter ihm zu verschwinden.
  * v2: Im Brief-offen-Zustand liegt die Leiste als HUD unten mittig (fixed) — an
  *   ihrer Kartenposition verdeckte sie die originalen Panel-Links.
- * v3/v4 (27.10.26, operator): Nach dem X-Schließen des Lageberichts fiel der View in den
+ * v3/v4 (27.10.26, Lino): Nach dem X-Schließen des Lageberichts fiel der View in den
  *   kollabierten/kopflosen Karten-Zustand zurück und die App-Leiste war weg
  *   ("warum verschwindet der map umschalt knopf"). Der Wächter stellt die Leiste
  *   deshalb als HUD wieder her, sobald nach einem Brief-Zyklus eine sichtbare
@@ -160,7 +160,7 @@
       return;
     }
     if (!wasBriefOpenOnce) return; // Boot-Zustand ohne Brief bleibt unangetastet
-    // v7 (operator 30.10.): NICHT mehr auf 'sichtbare Kartenflaeche' bestehen —
+    // v7 (Lino 30.10.): NICHT mehr auf 'sichtbare Kartenflaeche' bestehen —
     // genau der kollabierte Zustand nach dem Brief-Schliessen ist der Fall, in
     // dem die Leiste komplett weg ist. Das HUD bleibt als Rettung und stellt
     // per echtem Button-Klick (bzw. persist+reload) den Modus wieder her.

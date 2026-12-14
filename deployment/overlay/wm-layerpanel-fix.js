@@ -1,4 +1,4 @@
-// wm-layerpanel-fix v4 (12.10.2026, operator-Screenshot 05:45): Collapse liess das
+// wm-layerpanel-fix v4 (12.10.2026, Lino-Screenshot 05:45): Collapse liess das
 // Panel als volle-Hoehe-Schwarzflaeche ueber der Karte stehen.
 // Ursache: v2/v3 verankern .layer-toggles per !important an top:46px UND
 // bottom:40px. Der Collapse-Handler im Bundle versteckt nur Liste+Suchfeld

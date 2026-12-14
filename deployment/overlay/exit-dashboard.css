@@ -1,18 +1,577 @@
-#exit-companion-button{position:fixed;right:16px;bottom:16px;z-index:1200;border:1px solid #60dcb4;background:#10241f;color:#bdffe8;border-radius:8px;padding:10px 15px;font:13px system-ui;cursor:pointer;box-shadow:0 3px 16px #0008}
-#exit-companion{padding:0;border:1px solid #4b6e64;border-radius:10px;background:#0d161f;width:min(560px,96vw);height:min(920px,94dvh);max-height:94dvh;min-width:320px;min-height:240px;resize:both;color:#d7e2e8;overflow:hidden}
-#exit-companion::backdrop{background:#0007}#exit-companion iframe{display:block;border:0;width:100%;height:calc(100% - 40px)}#exit-companion-close{display:block;margin-left:auto;height:40px;background:transparent;color:#d7e2e8;border:0;padding:8px 16px;cursor:pointer;font:14px system-ui}
-
-/* Keep the upstream community hint clear of the companion control. */
-.community-widget{bottom:68px!important}
-#exit-companion-button{position:fixed;right:16px;bottom:16px;z-index:1200;border:1px solid #60dcb4;background:#10241f;color:#bdffe8;border-radius:8px;padding:10px 15px;font:13px system-ui;cursor:pointer;box-shadow:0 3px 16px #0008}
-#exit-companion{padding:0;border:1px solid #4b6e64;border-radius:10px;background:#0d161f;width:min(560px,96vw);height:min(920px,94dvh);max-height:94dvh;min-width:320px;min-height:240px;resize:both;color:#d7e2e8;overflow:hidden}
-#exit-companion::backdrop{background:#0007}#exit-companion iframe{display:block;border:0;width:100%;height:calc(100% - 40px)}#exit-companion-close{display:block;margin-left:auto;height:40px;background:transparent;color:#d7e2e8;border:0;padding:8px 16px;cursor:pointer;font:14px system-ui}
-
-/* Keep the upstream community hint clear of the companion control. */
-.community-widget{bottom:68px!important}
-
+#exit-companion{padding:0;border:1px solid #4b6e64;border-radius:10px;background:#0d161f;width:min(680px,96vw);height:min(920px,94dvh);max-height:94dvh;min-width:300px;min-height:240px;resize:both;color:#d7e2e8;overflow:hidden}
+#exit-companion::backdrop{background:#0009}
+#exit-companion-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;height:42px;padding:0 10px;background:#0b121a;border-bottom:1px solid #24333d}
+#exit-companion iframe{display:block;border:0;width:100%;height:calc(100% - 42px)}
+#exit-companion-close{background:#15202b;color:#d7e2e8;border:1px solid #2c4557;border-radius:6px;padding:4px 12px;cursor:pointer;font:600 13px system-ui}
 
 /* R4: Embed-iframes bleiben UNTER der Karten-Toolbar */
 iframe[id^="wm-"][id$="-embed"] {
   z-index: 2147482900 !important;
+}
+
+/* Mobile-only polish for Dashboard Tablist & Panel Grid (STRICTLY NO RULES TOUCHING MAP AREA!) */
+@media (max-width: 768px) {
+  .dashboard-tablist {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px !important;
+    padding: 4px 8px !important;
+    align-items: center !important;
+  }
+  .dashboard-tablist::-webkit-scrollbar { display: none; }
+  .dashboard-tablist > * { flex: 0 0 auto !important; white-space: nowrap !important; }
+  #panelsGrid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    padding: 8px !important;
+  }
+  #panelsGrid > .panel,
+  #panelsGrid > section {
+    grid-column: 1 / -1 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .pinned-webcams-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #exit-companion {
+    width: 98vw !important;
+    height: 92dvh !important;
+    max-width: 98vw !important;
+    min-width: 0 !important;
+    resize: none !important;
+  }
+}
+
+/* Mobile time-range compact bottom pill (2D & 3D) — pure CSS, zero map-engine changes! */
+@media (max-width: 768px) {
+  .map-container .time-slider,
+  .map-container.deckgl-mode .time-slider,
+  .map-container.svg-mode .time-slider,
+  .map-container.map-renderer-shell .time-slider,
+  #timeSlider,
+  #wm-tr-bar {
+    top: auto !important;
+    bottom: 132px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: auto !important;
+    max-width: calc(100% - 16px) !important;
+    padding: 3px 5px !important;
+    gap: 3px !important;
+    border-radius: 999px !important;
+    background: rgba(11, 16, 22, 0.86) !important;
+    border: 1px solid rgba(96, 220, 180, 0.35) !important;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    z-index: 250 !important;
+  }
+  .map-container .time-slider::-webkit-scrollbar,
+  #wm-tr-bar::-webkit-scrollbar { display: none; }
+  .map-container .time-slider-label { display: none !important; }
+  .map-container .time-slider-buttons {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 3px !important;
+    width: auto !important;
+  }
+  .map-container .time-slider .time-btn,
+  #wm-tr-bar button {
+    padding: 3px 7px !important;
+    min-height: 22px !important;
+    height: 22px !important;
+    line-height: 1 !important;
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+    color: #e2ecf5 !important;
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  }
+  .map-container .time-slider .time-btn.active,
+  #wm-tr-bar button.wm-active {
+    background: #16a34a !important;
+    border-color: #22c55e !important;
+    color: #ffffff !important;
+  }
+}
+
+/* Middle panels scrollbar repair: crisp 18px custom pointer-captured scrollbar rail between panels and map */
+@media (min-width: 769px) {
+  #panelsGrid {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: none !important;
+    padding-right: 22px !important;
+  }
+  #panelsGrid::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+  }
+  #panelsGrid .panel-col-resize-handle {
+    pointer-events: none !important;
+    width: 4px !important;
+    opacity: 0 !important;
+  }
+}
+#wm-panels-scrollbar {
+  position: fixed;
+  z-index: 450;
+  width: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #101923;
+  border-left: 1px solid #2b4257;
+  border-right: 1px solid #2b4257;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+}
+#wm-panels-scrollbar.is-hidden { display: none !important; }
+#wm-panels-scrollbar .wm-sb-btn {
+  height: 20px;
+  flex: 0 0 20px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: #162433;
+  color: #8cc4dc;
+  font: 700 10px/20px monospace;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#wm-panels-scrollbar .wm-sb-btn:hover { background: #1f354a; color: #60dcb4; }
+#wm-panels-scrollbar .wm-sb-btn:first-child { border-bottom: 1px solid #263b4e; }
+#wm-panels-scrollbar .wm-sb-btn:last-child { border-top: 1px solid #263b4e; }
+#wm-panels-scrollbar .wm-sb-track {
+  position: relative;
+  flex: 1 1 auto;
+  cursor: pointer;
+  background: #0c141d;
+}
+#wm-panels-scrollbar .wm-sb-thumb {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 0;
+  min-height: 54px;
+  border-radius: 7px;
+  background: #4897b8;
+  border: 1px solid #6ec7e8;
+  cursor: grab;
+  transition: background 0.12s;
+}
+#wm-panels-scrollbar .wm-sb-thumb:hover {
+  background: #5cd6b8;
+  border-color: #93ffe4;
+}
+#wm-panels-scrollbar .wm-sb-thumb.is-dragging {
+  cursor: grabbing;
+  background: #7cf5d6;
+  border-color: #ffffff;
+}
+@media (max-width: 768px) {
+  #wm-panels-scrollbar { display: none !important; }
+}
+/* Clean visual separation for the map/panels width divider beside the 18px scrollbar */
+#mapWidthResizeHandle {
+  width: 7px !important;
+  background: rgba(38, 56, 71, 0.55) !important;
+  border-left: 1px solid rgba(92, 214, 184, 0.25) !important;
+}
+#mapWidthResizeHandle:hover {
+  background: rgba(92, 214, 184, 0.45) !important;
+}
+
+/* === 2026-12-08/14: Full Pro Unlock + Radio Broadcast Deck + WebSDR Deck + Polished Tabs + Mobile Time-Range === */
+.pro-badge,
+.widget-pro-badge,
+.pro-lock-badge,
+.panel-pro-badge,
+.panel-toggle-pro-badge,
+.us-pro-badge,
+.panel-locked-state,
+.upgrade-pro-cta,
+.upgrade-pro-cta-link,
+.pro-upgrade-banner,
+.mobile-panel-nav [data-category="__pro__"],
+footer a[href*="/pricing"],
+footer a[href*="/pro"] {
+  display: none !important;
+}
+
+/* Mobile & Desktop Time-Range Bar inside #mapSection > .panel-header (zero map overlap!) */
+#mapSection > .panel-header #wm-tr-bar {
+  position: static !important;
+  transform: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 4px;
+  margin-left: auto;
+  margin-right: 6px;
+  background: rgba(12, 19, 31, 0.85);
+  border: 1px solid rgba(100, 150, 210, 0.28);
+  border-radius: 7px;
+  z-index: 20;
+}
+#mapSection > .panel-header #wm-tr-bar button {
+  padding: 2px 6px;
+  font: 700 10px/1.2 monospace;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a9bdd8;
+  cursor: pointer;
+}
+#mapSection > .panel-header #wm-tr-bar button.wm-active,
+#mapSection > .panel-header #wm-tr-bar button:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #e9f6ff;
+}
+@media (max-width: 768px) {
+  #mapSection > .panel-header {
+    flex-wrap: wrap !important;
+    gap: 4px 6px !important;
+    height: auto !important;
+    min-height: 36px;
+    padding: 4px 6px !important;
+  }
+  #mapSection > .panel-header #wm-tr-bar {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    margin: 2px 0 0 0 !important;
+  }
+  #mapSection > .panel-header #wm-tr-bar button {
+    flex: 1 1 0;
+    text-align: center;
+    padding: 4px 2px;
+  }
+}
+
+/* Radio Broadcast Deck Styling */
+[data-panel="radio"],
+[data-panel="radio"] .panel-content {
+  background: linear-gradient(180deg, #0b1220 0%, #090e1a 100%) !important;
+  color: #e8f0fc !important;
+}
+[data-panel="radio"] .panel-header,
+[data-panel="websdr"] .panel-header {
+  background: linear-gradient(180deg, rgba(16, 25, 42, 0.98), rgba(10, 16, 28, 0.96)) !important;
+  border-bottom: 1px solid rgba(110, 150, 210, 0.22) !important;
+}
+[data-panel="radio"] .panel-title,
+[data-panel="websdr"] .panel-title,
+[data-panel="radio"] .panel-header-left,
+[data-panel="websdr"] .panel-header-left {
+  color: #eef4ff !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+}
+[data-panel="radio"] .panel-header button,
+[data-panel="websdr"] .panel-header button {
+  color: #b7c8e0 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(130, 165, 220, 0.2) !important;
+}
+[data-panel="radio"] .panel-header button:hover,
+[data-panel="websdr"] .panel-header button:hover {
+  color: #ffffff !important;
+  background: rgba(56, 189, 248, 0.18) !important;
+}
+[data-panel="radio"] .radio-now-playing {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(14, 165, 233, 0.08)) !important;
+  border: 1px solid rgba(52, 211, 153, 0.36) !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  margin-bottom: 8px !important;
+  color: #6ee7b7 !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.12);
+}
+[data-panel="radio"] .radio-controls {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 8px 10px !important;
+  margin-bottom: 8px !important;
+  background: rgba(15, 23, 42, 0.88) !important;
+  border: 1px solid rgba(120, 156, 214, 0.22) !important;
+  border-radius: 10px !important;
+}
+[data-panel="radio"] .radio-controls input[type="search"],
+[data-panel="radio"] .radio-controls input[type="text"],
+[data-panel="websdr"] input[type="search"],
+[data-panel="websdr"] input[type="text"] {
+  flex: 1 1 180px !important;
+  background: #070c16 !important;
+  color: #e8f0fc !important;
+  border: 1px solid rgba(120, 156, 214, 0.28) !important;
+  border-radius: 8px !important;
+  padding: 7px 10px !important;
+  font-size: 12px !important;
+  outline: none !important;
+}
+[data-panel="radio"] .radio-controls input:focus,
+[data-panel="websdr"] input:focus {
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16) !important;
+}
+[data-panel="radio"] .radio-controls button {
+  background: linear-gradient(180deg, #162238, #10192b) !important;
+  color: #e8f0fc !important;
+  border: 1px solid rgba(120, 156, 214, 0.3) !important;
+  border-radius: 8px !important;
+  min-width: 34px !important;
+  height: 32px !important;
+  padding: 0 10px !important;
+  cursor: pointer !important;
+  font-weight: 700 !important;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+[data-panel="radio"] .radio-controls button:hover {
+  background: linear-gradient(180deg, #1d3557, #152642) !important;
+  border-color: rgba(52, 211, 153, 0.6) !important;
+  color: #6ee7b7 !important;
+}
+[data-panel="radio"] .radio-controls input[type="range"] {
+  accent-color: #34d399 !important;
+  height: 6px !important;
+  cursor: pointer !important;
+}
+[data-panel="radio"] .radio-status-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 7px 10px !important;
+  margin-bottom: 8px !important;
+  background: rgba(15, 23, 42, 0.72) !important;
+  border: 1px solid rgba(120, 156, 214, 0.18) !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  color: #9fb3cf !important;
+}
+[data-panel="radio"] .radio-status-bar button,
+[data-panel="radio"] .radio-status-bar a {
+  background: rgba(56, 189, 248, 0.12) !important;
+  color: #7dd3fc !important;
+  border: 1px solid rgba(56, 189, 248, 0.34) !important;
+  border-radius: 6px !important;
+  padding: 3px 9px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+[data-panel="radio"] .radio-station-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  max-height: 460px !important;
+  overflow-y: auto !important;
+  padding-right: 2px !important;
+}
+[data-panel="radio"] .radio-station-list button[data-station-id] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  width: 100% !important;
+  padding: 10px 12px !important;
+  text-align: left !important;
+  background: linear-gradient(180deg, rgba(18, 28, 46, 0.92), rgba(12, 19, 34, 0.94)) !important;
+  border: 1px solid rgba(120, 156, 214, 0.22) !important;
+  border-radius: 10px !important;
+  color: #e8f0fc !important;
+  cursor: pointer !important;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease !important;
+}
+[data-panel="radio"] .radio-station-list button[data-station-id]:hover {
+  background: linear-gradient(180deg, rgba(24, 40, 68, 0.96), rgba(16, 28, 48, 0.96)) !important;
+  border-color: rgba(56, 189, 248, 0.52) !important;
+  transform: translateY(-1px);
+}
+[data-panel="radio"] .radio-station-list button[data-station-id].active,
+[data-panel="radio"] .radio-station-list button[data-station-id][aria-pressed="true"] {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.12)) !important;
+  border-color: rgba(52, 211, 153, 0.65) !important;
+}
+[data-panel="radio"] .radio-station-name {
+  font-weight: 700 !important;
+  color: #eef4ff !important;
+  font-size: 13px !important;
+}
+[data-panel="radio"] .radio-genre {
+  font-size: 11px !important;
+  color: #8fa6c9 !important;
+  font-family: monospace !important;
+}
+
+/* WebSDR Deck Styling */
+[data-panel="websdr"],
+[data-panel="websdr"] .panel-content {
+  background: linear-gradient(180deg, #0b1220 0%, #090e1a 100%) !important;
+  color: #e6eefb !important;
+}
+[data-panel="websdr"] .panel-content button,
+[data-panel="websdr"] .panel-content [data-receiver-id],
+[data-panel="websdr"] .panel-content .sdr-row {
+  background: linear-gradient(180deg, rgba(18, 28, 46, 0.92), rgba(12, 19, 34, 0.94)) !important;
+  border: 1px solid rgba(120, 156, 214, 0.22) !important;
+  border-radius: 10px !important;
+  color: #e8f0fc !important;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease !important;
+}
+[data-panel="websdr"] .panel-content button:hover,
+[data-panel="websdr"] .panel-content [data-receiver-id]:hover {
+  background: linear-gradient(180deg, rgba(24, 40, 68, 0.96), rgba(16, 28, 48, 0.96)) !important;
+  border-color: rgba(56, 189, 248, 0.52) !important;
+  transform: translateY(-1px);
+}
+[data-panel="websdr"] .panel-content button small,
+[data-panel="websdr"] .panel-content button [style*="opacity"],
+[data-panel="websdr"] .panel-content button [style*="muted"] {
+  color: #8fa6c9 !important;
+}
+
+/* Modernized Panel Tabs & Cards */
+.panel-tabs {
+  gap: 5px !important;
+  padding: 4px 2px 6px !important;
+}
+.panel-tab {
+  border-radius: 8px !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+#panelsGrid .panel {
+  border-radius: 10px !important;
+}
+
+/* === 2026-12-14 fix2: MAPS dropdown always on top + clean Map Header layout === */
+#wm-maps-menu {
+  z-index: 25000 !important;
+}
+#mapDimensionToggle {
+  z-index: 25001 !important;
+  min-width: 156px !important;
+}
+#mapSection > .panel-header {
+  flex-wrap: wrap !important;
+  row-gap: 4px !important;
+  height: auto !important;
+  min-height: 36px !important;
+  z-index: 24000 !important;
+}
+#mapSection > .panel-header #wm-tr-bar {
+  margin-left: 6px !important;
+  margin-right: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+/* === 2026-12-14 fix4: Keep #wm-osm-panel below MAPS dropdown & embed maps so real clicks always work === */
+#wm-osm-panel {
+  z-index: 900 !important;
+}
+#mapSection {
+  isolation: auto !important;
+}
+
+/* === 2026-12-14 fix5: Clean zero-overlap #mapSection > .panel-header flex layout === */
+#mapSection > .panel-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 6px 10px !important;
+  padding: 6px 10px !important;
+  height: auto !important;
+  min-height: 38px !important;
+}
+#mapSection > .panel-header > .panel-header-left {
+  flex: 0 0 auto !important;
+  margin-right: 4px !important;
+}
+#mapSection > .panel-header > #headerClock,
+#mapSection > .panel-header > .header-clock {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  transform: none !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 11px !important;
+  opacity: 0.72 !important;
+  margin: 0 !important;
+}
+#mapSection > .panel-header > #wm-tr-bar {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+#mapSection > .panel-header > .map-header-actions {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  margin-left: auto !important;
+}
+@media (max-width: 1520px) {
+  /* In narrow split-view keep header single/clean without cramped clock text */
+  #mapSection.split-active > .panel-header > #headerClock,
+  .split-view #mapSection > .panel-header > #headerClock {
+    flex-basis: 0 !important;
+  }
+}
+@media (max-width: 768px) {
+  #mapSection > .panel-header > #headerClock {
+    display: none !important;
+  }
+  #mapSection > .panel-header > #wm-tr-bar {
+    order: 4 !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+}
+
+/* === 2026-12-14 fix6: OS simulator links cleanly aligned at the very end of the tab button row === */
+.dashboard-tablist {
+  align-items: center !important;
+}
+#wm-linux-simulator-links {
+  order: 9999 !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-left: 6px !important;
+  height: auto !important;
+  min-height: 26px !important;
+  padding: 0 4px !important;
+}
+#wm-linux-simulator-links a {
+  min-width: 28px !important;
+  min-height: 26px !important;
 }

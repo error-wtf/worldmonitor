@@ -5,7 +5,7 @@
   var iframe=null, widActive=false, btn=null, modeWired=false, lastActive=null;
 
   // WID.world Weltkarte (https://wid.world/world/) als 10. Karten-Modus
-  // (11.11.2026, operator). Upstream sendet X-Frame-Options: DENY + CSP
+  // (11.11.2026, Lino). Upstream sendet X-Frame-Options: DENY + CSP
   // frame-ancestors ohne unsere Origin — daher nginx-Proxy
   // /worldmapp/wid/ -> https://wid.world/ (XFO/CSP werden serverseitig
   // gestripped; Sub-Resources laufen absolut direkt). Zentrale

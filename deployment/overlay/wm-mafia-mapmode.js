@@ -1,5 +1,5 @@
-/* wm-mafia-mapmode.js — NUR das Power-BI-App-Embed (operator 28.10.2026).
-   28.10.3 (operator: 'im tab embed, nicht vollbild'): PIXELGENAU über den
+/* wm-mafia-mapmode.js — NUR das Power-BI-App-Embed (Lino 28.10.2026).
+   28.10.3 (Lino: 'im tab embed, nicht vollbild'): PIXELGENAU über den
    echten kartenbereich (canvas-erkennung, layout-unabhängig), modus-leiste
    bleibt sichtbar. */
 (function () {
@@ -35,7 +35,7 @@
      .map-container (bei mehreren kandidaten gewinnt der echte — layout-
      unabhaengig, keine fragilen first-match-annahmen mehr). */
   /* kartenbereich als UNION aller sichtbaren karten-flaechen — die app
-     haelt 2D und 3D als GETRENNTE karten (operator), beide im DOM. union
+     haelt 2D und 3D als GETRENNTE karten (Lino), beide im DOM. union
      deckt alle sichtbaren instanzen ab, egal welcher tab aktiv ist. */
   function findMapAreas() {
     var rects = [];

@@ -1,0 +1,18 @@
+{
+  "cams": [
+    {
+      "id": "portopino",
+      "n": "Arresi: Porto Pino — Live View",
+      "lat": 38.958,
+      "lng": 8.611,
+      "img": "/worldmapp/camimg/current/1793919480/original.jpg",
+      "imgDaylight": "/worldmapp/camimg/daylight/1793919480/original.jpg",
+      "orig": "https://www.whatsupcams.com/en/webcams/Italy/Sardinia/Sant%20Anna%20Arresi/webcam-porto-pino",
+      "origName": "whatsupcams.com (Original-Betreiber)",
+      "windy": "https://www.windy.com/webcams/1793919480",
+      "webcamId": "1793919480",
+      "category": "beach",
+      "country": "Italy"
+    }
+  ]
+}

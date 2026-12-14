@@ -16,7 +16,7 @@
     if(iframe && iframe.isConnected) return iframe;
     iframe=document.createElement('iframe');
     iframe.id='wm-weather-embed';
-    // operator 30.10.2026: OpenWeather interactive weather map als weitere karte.
+    // Lino 30.10.2026: OpenWeather interactive weather map als weitere karte.
     iframe.src='https://weather-maps.openweathermap.org/';
     iframe.title='Interactive Weather Map (OpenWeather)';
     iframe.setAttribute('loading','lazy');

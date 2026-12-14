@@ -1,4 +1,4 @@
-/* WM Embed-Maps v3 (r42) — operator: 'immer nen link zu den original seiten
+/* WM Embed-Maps v3 (r42) — Lino: 'immer nen link zu den original seiten
  * einbauen bei allen maps die wir nicht selber hosten'. Jeder Embed-Mode
  * bekommt einen sichtbaren "Original"-Link in der Panel-Ecke.
  *  ICE    = iceinmyarea.org (direkt, kein XFO)
@@ -15,7 +15,8 @@
 
   var SIBS = ['wmRadarMapmodeAPI', 'wmSdrMapmodeAPI', 'wmSporenMapmodeAPI',
     'wmMafiaMapmodeAPI', 'wmOcindexMapmodeAPI', 'wmWeatherMapmodeAPI',
-    'wmCortegeMapmodeAPI'];
+    'wmCortegeMapmodeAPI', 'wmWindyMapmodeAPI', 'wmGodseyeMapmodeAPI',
+    'wmPostcardMapmodeAPI', 'wmWidMapmodeAPI', 'wmPulseMapmodeAPI'];
 
   function closeSiblings() {
     for (var k = 0; k < SIBS.length; k++) {
@@ -37,11 +38,17 @@
       src: 'https://www.iceinmyarea.org/', orig: 'https://www.iceinmyarea.org/' },
     brd: { btn: 'BRD', title: 'BRDMap Original (brdmap.de) — ueber Proxy', frameId: 'wm-brd-embed',
       src: '/worldmapp/embed/brdmap/', orig: 'https://brdmap.de/' },
-    unrest: { btn: 'UNREST', title: 'UNREST.network Original-Map — 1:1', frameId: 'wm-unrest-embed',
-      src: 'https://exit-matrix.net:8443/map', orig: 'https://www.unrest.network/map' },
-    route: { btn: 'ROUTE', title: 'OpenRouteService Routenplaner (open source)', frameId: 'wm-route-embed',
-      src: 'https://maps.openrouteservice.org/#/directions/Darmstadt%2C%20HE%2C%20Deutschland/Rom%2C%20RM%2C%20Italien',
-      orig: 'https://maps.openrouteservice.org/' }
+    unrest: { btn: 'UNREST', title: 'EXIT UNREST Live (GDELT · UCDP · Cortège · BRDMap — Self-Hosted)', frameId: 'wm-unrest-embed',
+      src: '/worldmapp/unrest-map.html', orig: '/worldmapp/unrest-map.html' },
+    route: { btn: 'ROUTE', title: 'OpenRouteService Routenplaner (routing.heigit.org)', frameId: 'wm-route-embed',
+      src: 'https://routing.heigit.org/#/directions/Darmstadt%2C%20HE%2C%20Deutschland/Rom%2C%20RM%2C%20Italien',
+      orig: 'https://routing.heigit.org/' },
+    strom: { btn: 'STROM', title: 'Stromnetz Live (DE/AT/CH): Kraftwerke, Windparks, Grenzfluesse, Strompreis & Netzfrequenz', frameId: 'wm-strom-embed',
+      src: '/worldmapp/stromnetz/dashboard?theme=dunkel', orig: 'https://stromnetz-live.de/dashboard' },
+    energycharts: { btn: 'ENERGY', title: 'Fraunhofer ISE Energy-Charts: Kraftwerks- & Stromkarte (Europa)', frameId: 'wm-energycharts-embed',
+      src: '/worldmapp/embed/energy-charts/map/map.htm', orig: 'https://www.energy-charts.info/map/map.htm' },
+    grid: { btn: 'GRID', title: 'OpenInfraMap: Globales Stromnetz, Hochspannungsleitungen, Kraftwerke & Pipelines', frameId: 'wm-grid-embed',
+      src: '/worldmapp/embed/openinframap/', orig: 'https://openinframap.org/' }
   };
   var LINKS = [];  // 20261116: WINDY-Externe-Link entfernt — wm-windy-map-v7.js liefert den Embed-Modus (Zeile 9 seiner Kopfzeile: separater Link obsolet).
   var frames = {}, wraps = {}, active = null, btns = {};
@@ -85,13 +92,36 @@
     Object.keys(btns).forEach(function (k) { if (btns[k]) btns[k].classList.remove('active'); });
     active = null;
   }
+  function hideOsmPopup() {
+    var osm = document.getElementById('wm-osm-panel');
+    if (!osm) return;
+
+    osm.classList.remove('open', 'visible', 'active');
+    try { localStorage.setItem('wm-osm-panel-open', '0'); } catch (e) {}
+    osm.style.setProperty('display', 'none', 'important');
+  }
+  function restoreOsmPopup() {
+    var osm = document.getElementById('wm-osm-panel');
+    if (osm && osm.dataset.wmPrevDisplay) {
+      delete osm.dataset.wmPrevDisplay;
+    }
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target && e.target.closest && e.target.closest('#wm-maps-toggle')) hideOsmPopup();
+  }, true);
   function show(mode) {
+    hideOsmPopup();
     closeSiblings();
     hideAll();
     var w = ensureWrap(mode); if (!w) return;
     active = mode;
+    w.style.zIndex = '20000';
     w.style.display = 'block';
     if (btns[mode]) btns[mode].classList.add('active');
+    var menu = document.getElementById('mapDimensionToggle');
+    if (menu) menu.classList.remove('open');
+    var tg = document.getElementById('wm-maps-toggle');
+    if (tg) tg.setAttribute('aria-expanded', 'false');
   }
 
   function ensureButtons() {

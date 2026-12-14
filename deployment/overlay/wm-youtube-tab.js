@@ -1,6 +1,6 @@
 /* wm-youtube-tab v1 (2026-10-29): YOUTUBE-Tab nach dem ddg-tab-Muster.
    - Button in der Dashboard-Tab-Leiste, Overlay mit Kanal-Karteikarten
-   - Voreingestellte Kanaele (29.10., operator): Embeds via youtube-nocookie
+   - Voreingestellte Kanaele (29.10., Lino): Embeds via youtube-nocookie
      videoseries (Uploads-Playlist UU...), funktionieren ohne Login.
    - Pro Karte ein 'Öffnen/Anmelden'-Link (youtube.com/@handle, echtes Tab).
    - Nutzer-Kanaele: Eingabefeld, persistiert localStorage 'wm-youtube-channels'.
@@ -8,7 +8,7 @@
      resolved -> Uploads-Playlist (UU...); Fehlschlag = Link-Karte ohne Embed. */
 (function () {
   if (window.__wmYoutubeTabV1) return;
-  /* R-AFD (29.10., operator): AFD-Verbotsverfahren-Tab dynamisch nachladen
+  /* R-AFD (29.10., Lino): AFD-Verbotsverfahren-Tab dynamisch nachladen
      (Include-Route unzuverlaessig — dieser Injector laeuft bewiesen). */
   try {
     var afdS = document.createElement('script');
@@ -16,7 +16,7 @@
     afdS.defer = true;
     document.head.appendChild(afdS);
   } catch (e) {}
-  /* R-ROSSTAT (10.11., operator): Rosstat-Leaks-Tab dynamisch nachladen
+  /* R-ROSSTAT (10.11., Lino): Rosstat-Leaks-Tab dynamisch nachladen
      (gleiche Route wie AfD - dieser Injector laeuft bewiesen). */
   try {
     var rosS = document.createElement('script');
@@ -33,7 +33,7 @@
   // Alle Handles am 29.10. per HTTP-Check (200 + channelId + RSS) verifiziert.
   // pl = UU-Uploads-Playlist (aus der channelId abgeleitet, Playlist-Seite 200).
   var PRESETS = [
-    // r39 (31.10., operator): die 16 medien-kanaele AN DEN ANFANG (handles am
+    // r39 (31.10., Lino): die 16 medien-kanaele AN DEN ANFANG (handles am
     // 31.10. per youtube-http-check verifiziert, pl = UU-uploads-playlist).
     { n: 'Tagesschau',              h: 'tagesschau',            pl: 'UU5NOEUbkLheQcaaRldYW5GA' },
     { n: 'CNN',                     h: 'CNN',                   pl: 'UUupvZG-5ko_eiXAupbDfxWw' },

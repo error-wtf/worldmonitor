@@ -1,4 +1,4 @@
-/* wm-profile-sync.js v1 (30.10., operator) — einmaliger Profil-Import:
+/* wm-profile-sync.js v1 (30.10., Lino) — einmaliger Profil-Import:
  * Bei ?wmimport=1 die profile-migration.json (Vivaldi-Stand: Panels, Tabs,
  * Sortierung, gepinnte Webcams) in die localStorage schreiben, Marker setzen,
  * Parameter entfernen und einmal neu laden. Ohne Parameter/Marker: passiv. */

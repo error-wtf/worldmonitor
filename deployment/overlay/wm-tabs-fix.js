@@ -5,7 +5,7 @@
   var LS_KEY = 'worldmonitor-tabs-v1:full';
   var SCALE_KEY = 'wm-tab-scale-v1';
 
-  // ---- Gewuenschte Tab-Reihenfolge (operator: oben News+KI+Zeit+TV/Radio/Webcams,
+  // ---- Gewuenschte Tab-Reihenfolge (Lino: oben News+KI+Zeit+TV/Radio/Webcams,
   // mitte Krise/Krieg, unten Wirtschaft). Namen = tab.name exakt wie in tabs[].
   var ORDER = [
     // 1. MEDIEN

@@ -1,4 +1,4 @@
-/* wm-layer-icons.js — Ebenen-Emojis auf 2D/3D (operator 28.10.: 'symbole
+/* wm-layer-icons.js — Ebenen-Emojis auf 2D/3D (Lino 28.10.: 'symbole
    equivalent zu den symbolen in der ebenen einstellung').
    3D: die globe-gl html-marker tragen ihr layer '_kind' im datensatz und
    ihr DOM-element in '__threeObjHtml' — emoji wird direkt je marker

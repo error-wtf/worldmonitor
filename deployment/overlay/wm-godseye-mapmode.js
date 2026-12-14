@@ -1,7 +1,7 @@
 /* wm-godseye-mapmode.js — GODSEYE-Kartenmodus: God's Eye View (Cesium) als
- * dritte Kartenvariante neben 2D/3D (operator 09.11.2026).
+ * dritte Kartenvariante neben 2D/3D (Lino 09.11.2026).
  *
- * r37c/v4 (operator: 'das ist nicht das ganze gods eye'): DEFAULT ist jetzt die
+ * r37c/v4 (Lino: 'das ist nicht das ganze gods eye'): DEFAULT ist jetzt die
  * VOLLSTAENDIGE GEV-App (alle Panels: DATA LAYERS, UTILITIES, WEATHER, HUD,
  * Welcome, Voice-Setup ...). Der kleine CLEAN-Schalter in der Panel-Ecke
  * toggelt auf den nackten Globus (?embed=1) und zurueck. Das Framing der
@@ -31,7 +31,7 @@
   var btn = null, wrap = null, iframe = null, toggle = null;
   var gevActive = false, modeWired = false, lastActive = null;
   var gevHash = '';
-  var cleanMode = false; /* false = VOLL-App (operator-Default), true = nackter Globus */
+  var cleanMode = false; /* false = VOLL-App (Lino-Default), true = nackter Globus */
 
   var GEV_BASE = 'https://exit-matrix.net:8445';
 

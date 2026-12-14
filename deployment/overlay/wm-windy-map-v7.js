@@ -1,4 +1,4 @@
-/* WINDY v7 (29.10. abend, operator — Nachfolge von v6):
+/* WINDY v7 (29.10. abend, Lino — Nachfolge von v6):
    1) WINDY als Karten-Modus (offizielles embed.windy.com/embed2.html, Beweislage v5/v6).
    2) Panels "WINDY Karte" + "WINDY Cams" im Haupt-Grid (gleiche Webcam-API wie Karten-Pins).
    3) NEU: Solange der WINDY-Modus aktiv ist, werden die 2D/3D-Bedienelemente ausgeblendet
@@ -102,7 +102,7 @@
     var f = document.getElementById('wm-windy-mode-frame');
     return !!(f && f.style.display && f.style.display !== 'none');
   }
-  /* 29.10. abend (operator, Fehler 3): Es darf GENAU EINE Kartenflaeche sichtbar sein.
+  /* 29.10. abend (Lino, Fehler 3): Es darf GENAU EINE Kartenflaeche sichtbar sein.
      Der Host (deck.gl/maplibre-Container mit Canvas + CSS2D-Markern bis z-index 142)
      wird im Windy-Modus GESAMT unsichtbar (visibility:hidden), das Windy-iframe
      (Kind des Hosts) bleibt explizit sichtbar. Keine Karte wird geloescht —
@@ -220,7 +220,7 @@
   }
 
   /* ---------- 29.10. Nacht: WINDY Cams (Random-Rotation) ENTFERNT ----------
-     operator: ausschließlich die GEPINNTEN Kameras, keine Zufallsauswahl. Das
+     Lino: ausschließlich die GEPINNTEN Kameras, keine Zufallsauswahl. Das
      PinnedWebcamsPanel (windy-webcams) ist die einzige Webcam-Fläche. */
   function ensureCamsPanelGone() {
     var old = document.getElementById('exit-windy-cams');
@@ -252,15 +252,15 @@
     var b1 = ensureModeButton();
     var g = document.getElementById('panelsGrid');
     if (!g || !b1) return;
-    /* R8 (operator): KEIN Windy-Kartenpanel mehr im Dashboard — Windy nur noch
+    /* R8 (Lino): KEIN Windy-Kartenpanel mehr im Dashboard — Windy nur noch
        RECHTS unter Maps. Bestehende redundante Panels werden entfernt. */
     var oldMapPanel = document.getElementById('exit-windy-map');
     if (oldMapPanel) oldMapPanel.remove();
-    ensureCamsPanelGone(); /* 29.10. Nacht: Random-Cams-Panel entfernt (operator) — nur gepinnte Cams im PinnedWebcamsPanel */
+    ensureCamsPanelGone(); /* 29.10. Nacht: Random-Cams-Panel entfernt (Lino) — nur gepinnte Cams im PinnedWebcamsPanel */
     if (!restoredOnce) {
       restoredOnce = true;
       try {
-        /* 29.10. Nacht (operator): KEIN Auto-Restore mehr — das Dashboard startet
+        /* 29.10. Nacht (Lino): KEIN Auto-Restore mehr — das Dashboard startet
            immer im 2D/OSM-Modus mit sichtbaren Wetter-Buttons. Bestehende
            Flags werden aufgeräumt. */
         localStorage.removeItem('wm-windy-mode-on');
@@ -281,7 +281,7 @@
     syncControls(); /* Selbstheilung gegen Re-Renders von map-extras/point-weather */
   }, 4000);
 
-    /* R3 (operator): Kartenumschalter muss bei JEDEM Embed-Kartenmodus sichtbar
+    /* R3 (Lino): Kartenumschalter muss bei JEDEM Embed-Kartenmodus sichtbar
        und klickbar bleiben (OCX/MAFIA/RADAR/SDR/PILZE). */
     setInterval(function () {
       try {
