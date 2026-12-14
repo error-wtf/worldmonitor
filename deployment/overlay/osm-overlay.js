@@ -180,9 +180,9 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
           paint: {
             'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 5, 8, 8, 12, 11],
             'circle-color': matchExpr,
-            'circle-stroke-width': 0,
-            'circle-stroke-color': 'rgba(255,255,255,.55)',
-            'circle-opacity': 0
+            'circle-stroke-width': 1.5,
+            'circle-stroke-color': 'rgba(255,255,255,.85)',
+            'circle-opacity': 0.88
           }
         });
         // 28.10. (Lino): kategorie-emoji je punkt — symbol statt nur farbe.
@@ -400,7 +400,7 @@ var state = { all: [], visible: {}, host: null, layer: null, bridge: false, last
     emMatch.push('');
     // FIX (30.10.): beforeId nur wenn die Ziellayer existieren — addLayer mit
     // fehlendem beforeId wirft und killte damit den ganzen Emoji-Layer.
-    var beforeId = m.getLayer('wm-osm-cluster-count') ? 'wm-osm-cluster-count' : (m.getLayer('wm-osm-pois') ? 'wm-osm-pois' : undefined);
+    var beforeId = m.getLayer('wm-osm-cluster-count') ? 'wm-osm-cluster-count' : undefined;
     m.addLayer({
       id: 'wm-osm-pois-emoji', type: 'symbol', source: 'wm-osm-pois-src',
       filter: ['!', ['has', 'point_count']],
