@@ -66,7 +66,16 @@
     return null;
   }
 
+  var NATIVE_ICON_KINDS = {
+    nuclearSite: 1, irradiator: 1, spaceport: 1, economic: 1, datacenter: 1,
+    waterway: 1, mineral: 1, flight: 1, flightDelay: 1, notamRing: 1,
+    cableAdvisory: 1, repairShip: 1, aisDisruption: 1, aisVessel: 1,
+    satellite: 1, satFootprint: 1, imageryScene: 1, webcam: 1, 'webcam-cluster': 1,
+    protest: 1, displacement: 1, climate: 1, outage: 1, cyber: 1, fire: 1,
+    vessel: 1, flash: 1, osm: 1
+  };
   function decorate3d() {
+    if (document.querySelector('.scene-container.wm-3d-dragging')) return 0;
     var host = window.__wmGlobeHost;
     var g = host && host.mapInstance;
     if (!g || !g.htmlElementsData) return 0;
@@ -78,15 +87,16 @@
       var d = data[i];
       var el = d && d.__threeObjHtml && d.__threeObjHtml.element;
       if (!el || el.dataset.wmIcon) continue;
-      var em = emojiFor(d._kind || d.kind);
+      var k = d._kind || d.kind;
+      if (NATIVE_ICON_KINDS[k]) { el.dataset.wmIcon = 'native'; continue; }
+      var em = emojiFor(k);
       if (!em) { el.dataset.wmIcon = 'none'; continue; }
       try {
         var sp = document.createElement('span');
         sp.className = 'wm-layer-emoji';
         sp.textContent = em;
         sp.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:10px;line-height:1;pointer-events:none;text-shadow:0 0 3px rgba(0,0,0,.9);';
-        var pos = getComputedStyle(el).position;
-        if (pos === 'static') el.style.position = 'relative';
+        if (!el.style.position || el.style.position === 'static') el.style.position = 'relative';
         el.appendChild(sp);
         el.dataset.wmIcon = '1';
         neu++;
@@ -197,6 +207,6 @@
       decorate2d();
       decorate2dMarkers();
     } catch (e) {}
-  }, 1500);
+  }, 2500);
   setTimeout(function () { try { decorate3d(); decorate2d(); decorate2dMarkers(); } catch (e) {} }, 2500);
 })();

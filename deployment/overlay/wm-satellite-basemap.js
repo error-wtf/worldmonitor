@@ -99,8 +99,16 @@
   window.addEventListener('storage', function (event) { if (event.key === KEY) choose(event.newValue === 'satellite'); });
   window.addEventListener('wm-map-host-ready', refresh);
   window.addEventListener('resize', refresh);
-  var observer = new MutationObserver(function () {
+  var observer = new MutationObserver(function (records) {
     if (scheduled) return;
+    var relevant = false;
+    for (var i = 0; i < records.length; i++) {
+      var t = records[i].target;
+      if (t && t.closest && t.closest('.scene-container')) continue;
+      relevant = true;
+      break;
+    }
+    if (!relevant) return;
     scheduled = true;
     requestAnimationFrame(function () { scheduled = false; refresh(); });
   });
