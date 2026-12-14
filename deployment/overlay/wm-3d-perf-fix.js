@@ -61,6 +61,16 @@
       if (typeof g.htmlTransitionDuration === 'function') {
         g.htmlTransitionDuration(0);
       }
+      /* 1b) Pin ALL ground/surface/OSM/webcam/vessel markers to altitude=0 (0.0px parallax float at ANY zoom!) */
+      if (typeof g.htmlAltitude === 'function') {
+        g.htmlAltitude(function (d) {
+          if (!d) return 0;
+          if (d._kind === 'satellite') return (d.alt || 0) / 6371;
+          if (d._kind === 'civilAircraft') return Math.max(0, ((d.sample && d.sample.altitudeFt) || 0) * 0.0003048) / 6371;
+          if (d._kind === 'flight') return 0.0015;
+          return 0;
+        });
+      }
 
       /* 2) Cap Auto DPR <= 1.5 for smooth fill rate (respects explicit Hoch/Ultra) */
       if (typeof g.renderer === 'function') {
