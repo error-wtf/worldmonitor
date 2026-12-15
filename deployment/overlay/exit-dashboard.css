@@ -575,3 +575,19 @@ footer a[href*="/pro"] {
   min-width: 28px !important;
   min-height: 26px !important;
 }
+
+/* === wm-tablist-order-lock-20261215: Deterministic non-glitching order & no-wrap for all top tab buttons === */
+.dashboard-tablist {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  overflow-x: auto !important;
+}
+.dashboard-tablist > .dashboard-tab { order: 0; flex: 0 0 auto !important; }
+#wm-osm-toggle-btn { order: 9010 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
+#wm-ddg-tab-btn { order: 9020 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
+#wm-youtube-tab-btn { order: 9030 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
+#wm-rosstat-tab-btn { order: 9040 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
+#wm-afd-tab-btn { order: 9050 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
+#wm-news-tab-btn { order: 9060 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
+#wm-linux-simulator-links { order: 9999 !important; flex: 0 0 auto !important; white-space: nowrap !important; }

@@ -20,7 +20,7 @@
      (gleiche Route wie AfD - dieser Injector laeuft bewiesen). */
   try {
     var rosS = document.createElement('script');
-    rosS.src = '/worldmapp/wm-rosstat-tab.js?v=20261110-1';
+    rosS.src = '/worldmapp/wm-rosstat-tab.js?v=20261215-1';
     rosS.defer = true;
     document.head.appendChild(rosS);
   } catch (e) {}

@@ -90,16 +90,16 @@
       b.textContent = TITEL;
       b.title = 'Rosstat-Leaks: russische Gefallenenstatistik (eingebettet)';
       b.style.cssText = 'margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid #2c4557;' +
-        'background:#10161d;color:#ff9e64;font:700 11px monospace;cursor:pointer;';
+        'background:#10161d;color:#ff9e64;font:700 11px monospace;cursor:pointer;white-space:nowrap;flex-shrink:0;order:9040;';
       b.addEventListener('click', openOverlay);
     }
     /* Verbindlich: DIREKT VOR dem AfD-Tab (AfD pinnt sich als LETZTER).
      * Zielordnung: [... , ROSSTAT, AFD] — beide ensure-Intervalle stabil. */
-    var afd = document.getElementById('wm-afd-tab-btn');
-    if (afd && afd.parentElement === bar) {
-      if (b.parentElement !== bar || afd.previousElementSibling !== b) bar.insertBefore(b, afd);
-    } else if (b.parentElement !== bar || bar.lastElementChild !== b) {
-      bar.appendChild(b);
+    /* CSS order:9040 guarantees exact position before AfD(9050) & NEWS(9060) — never reshuffle DOM when already mounted! */
+    if (b.parentElement !== bar) {
+      var afd = document.getElementById('wm-afd-tab-btn');
+      if (afd && afd.parentElement === bar) bar.insertBefore(b, afd);
+      else bar.appendChild(b);
     }
   }
 

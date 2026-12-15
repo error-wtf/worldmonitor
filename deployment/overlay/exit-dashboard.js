@@ -62,19 +62,18 @@ function ensureNewsTopButton(){
   btn.title='EXIT-News — Nachrichten, Krypto, Wetter & Portale';
   btn.setAttribute('aria-haspopup','dialog');
   btn.style.cssText='margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid #2c4557;' +
-    'background:#10161d;color:#60dcb4;font:700 11px monospace;cursor:pointer;white-space:nowrap;flex-shrink:0;';
+    'background:#10161d;color:#60dcb4;font:700 11px monospace;cursor:pointer;white-space:nowrap;flex-shrink:0;order:9060;';
   btn.addEventListener('click',openExitNewsDialog);
  }
- // Keep NEWS directly behind AfD-Verbotsverfahren, and OS simulator links (#wm-linux-simulator-links) right behind NEWS at the very end!
- const afd=document.getElementById('wm-afd-tab-btn');
- if(afd&&afd.parentElement===list){
-  if(afd.nextElementSibling!==btn)list.insertBefore(btn,afd.nextElementSibling);
- }else if(btn.parentElement!==list){
-  list.appendChild(btn);
+ // CSS order locks exact sequence: Rosstat(9040) -> AfD(9050) -> NEWS(9060) -> OS links(9999). Only attach when missing!
+ if(btn.parentElement!==list){
+  const afd=document.getElementById('wm-afd-tab-btn');
+  if(afd&&afd.parentElement===list)list.insertBefore(btn,afd.nextElementSibling);
+  else list.appendChild(btn);
  }
  const osLinks=document.getElementById('wm-linux-simulator-links');
- if(osLinks){
-  if(osLinks.parentElement!==list||list.lastElementChild!==osLinks)list.appendChild(osLinks);
+ if(osLinks&&osLinks.parentElement!==list){
+  list.appendChild(osLinks);
  }
 }
 
