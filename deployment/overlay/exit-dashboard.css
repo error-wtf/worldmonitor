@@ -591,3 +591,26 @@ footer a[href*="/pro"] {
 #wm-afd-tab-btn { order: 9050 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
 #wm-news-tab-btn { order: 9060 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
 #wm-linux-simulator-links { order: 9999 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
+
+/* === EXIT 2026-12-15 Windy Webcam & Modal Z-Index Polish === */
+.pinned-webcam-slot:not(.pinned-webcam-slot--empty) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.pinned-webcam-slot .pinned-webcam-iframe {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  width: 100% !important;
+}
+.pinned-webcam-slot .pinned-webcam-label {
+  position: static !important;
+  flex-shrink: 0 !important;
+  background: rgba(10, 14, 20, 0.96) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 4px 8px !important;
+}
+.search-overlay,
+.live-channels-modal-overlay {
+  z-index: 2147483600 !important;
+}

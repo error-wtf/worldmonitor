@@ -2,7 +2,7 @@
    Browser den aktuellen Build lädt. Läuft vor allem anderen (non-defer, head). */
 (function () {
   if (!('serviceWorker' in navigator)) return;
-  var KEY = 'wm-sw-purge-v16';
+  var KEY = 'wm-sw-purge-v17';
   var done = false;
   try { done = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
 
